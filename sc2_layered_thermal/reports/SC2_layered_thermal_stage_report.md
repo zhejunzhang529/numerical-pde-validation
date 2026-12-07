@@ -1,5 +1,7 @@
 # Finite-volume heat conduction across a layered interface
 
+[Code and saved results: GitHub](https://github.com/zhejunzhang529/numerical-pde-validation)
+
 ## Research Background
 
 A finite-volume solution can conserve heat and still predict the wrong

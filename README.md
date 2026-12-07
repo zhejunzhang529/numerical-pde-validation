@@ -21,8 +21,7 @@ This repository contains two independent numerical studies.
 - [SC1 Chinese explanation](reports/SC_stage_report_zh.md)
 - [SC2 Chinese explanation](sc2_layered_thermal/reports/SC2_layered_thermal_stage_report_zh.md)
 
-The repository URL is intentionally not recorded here until a real remote is
-created. The PDF links can then be replaced with the verified public URL.
+Public repository: [github.com/zhejunzhang529/numerical-pde-validation](https://github.com/zhejunzhang529/numerical-pde-validation)
 
 ## Main saved results
 

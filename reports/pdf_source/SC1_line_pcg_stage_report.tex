@@ -5,11 +5,15 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
 \sloppy
 \begin{document}
 \begin{center}\Large\textbf{Spectral structure and OpenMP scaling of line-PCG}\end{center}
+\begin{center}\small\href{https://github.com/zhejunzhang529/numerical-pde-validation}{\textcolor{blue}{\underline{Code and saved results: GitHub}}}\end{center}
 
 \textbf{Research Background.} Solving an anisotropic diffusion equation efficiently requires more than adding threads. Strong directional coupling can make an iterative method spend most of its work resolving one set of grid lines. I compare CG with Jacobi-PCG and line-PCG to test whether a preconditioner aligned with those lines changes convergence, then measure the separate effect of OpenMP on the same solvers.
 

@@ -5,11 +5,16 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
 \sloppy
 \begin{document}
 \begin{center}\Large\textbf{Finite-volume heat conduction across a layered interface}\end{center}
+\begin{center}\small\href{https://github.com/zhejunzhang529/numerical-pde-validation}{\textcolor{blue}{\underline{Code and saved results: GitHub}}}\end{center}
+\vspace{-12pt}
 
 \textbf{Research Background.} A finite-volume solution can conserve heat and still predict the wrong temperature field. I investigate this distinction in a two-layer conductor by comparing harmonic and arithmetic averaging at the material interface.
 

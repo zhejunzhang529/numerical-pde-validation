@@ -1,5 +1,7 @@
 # Spectral structure and OpenMP scaling of line-PCG
 
+[Code and saved results: GitHub](https://github.com/zhejunzhang529/numerical-pde-validation)
+
 ## Research Background
 
 Solving an anisotropic diffusion equation efficiently requires more than adding

@@ -1,0 +1,10 @@
+{
+  "interior_points": [3, 8, 32, 64],
+  "epsilons": [1.0, 0.0001],
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "probe": "explicit corners, boundary midpoints, and interior midpoint",
+  "rhs": "fixed-seed random solution transformed by the same discrete operator",
+  "purpose": "matrix-free stencil and solver correctness, especially boundary indexing"
+}

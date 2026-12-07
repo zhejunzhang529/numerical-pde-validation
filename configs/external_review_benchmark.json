@@ -1,0 +1,16 @@
+{
+  "interior_points": [256],
+  "epsilons": [0.01, 0.0001],
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "warmup": 1,
+  "repeats": 7,
+  "thread_counts": [1, 4],
+  "timing_scope": "solver only; input/output excluded; preconditioner setup reported separately; total is setup plus median solve",
+  "rhs_purpose": "same fixed-seed wide-band algorithm stress test as the original formal benchmark",
+  "result_status": "external_review_postaudit_supplement",
+  "result_note": "Supplemental n=256 serial/OpenMP-1/OpenMP-4 run after external review; original formal benchmark remains unchanged and no thread was selected from this supplement."
+}

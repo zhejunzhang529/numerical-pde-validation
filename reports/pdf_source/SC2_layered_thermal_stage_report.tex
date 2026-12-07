@@ -1,0 +1,32 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\sloppy
+\begin{document}
+\begin{center}\Large\textbf{Finite-volume heat conduction across a layered interface}\end{center}
+
+\textbf{Research Background.} A finite-volume solution can conserve heat and still predict the wrong temperature field. I investigate this distinction in a two-layer conductor by comparing harmonic and arithmetic averaging at the material interface.
+
+\begin{center}\includegraphics[width=0.82\linewidth]{sc2_layered_thermal/results/thermal_model_schematic.png}\end{center}
+
+\textbf{Methodology.} The model is $-\nabla\cdot(k(z)\nabla T)=0$ on the unit square. The piecewise-constant conductivities are $k=1$ in the lower half and $k=4$ in the upper half, with insulated side walls, $T=0$ at the bottom, and $T=1+0.25\cos(\pi x)$ at the top. Ideal contact imposes continuous temperature and normal heat flux; the interface is aligned with a cell face. For half-cell distances $d_-$ and $d_+$, the serial face resistance is $R_f=d_-/k_-+d_+/k_+$, giving $k_h=(d_-+d_+)/R_f$; the arithmetic alternative is $k_a=(k_-+k_+)/2$. Both schemes use one face flux and conserve the assembled balance, but only the harmonic value represents the two serial half-cell resistances. The analytic reference combines a uniform component with a matched hyperbolic cosine mode.
+
+The signed component $q_{\rm down}=k\,dT/dz$ is positive downwards; near the top boundary it reaches about $-1.3901$, while interface and cross-section means remain positive. Temperature error is the cell-centre RMS norm, local interface error is a signed relative $L^2$ norm of $q_{\rm down}$, and mean-flux error compares the bottom-boundary mean with the analytic cross-section mean.
+
+\begin{center}
+\includegraphics[width=0.98\linewidth]{sc2_layered_thermal/results/grid_extension_convergence.pdf}
+\par\small Five aligned grids ($n=16,32,64,128,256$) use $h=1/n$ and the same continuous problem. Curves are measured errors. The dotted $O(h^2)$ and dashed $O(h)$ lines are slope references $C n^{-2}$ and $C n^{-1}$, anchored in each panel at fixed offsets: $0.65$ times the harmonic $n=16$ error and $1.35$ times the arithmetic $n=16$ error. They are not fits.
+\end{center}
+
+\textbf{Results and Discussion.} Across the five grids, the temperature RMS and local interface-flux orders from $64\to128$ and $128\to256$ are respectively $1.9986,1.9996$ and $1.9989,1.9997$ for harmonic averaging. Arithmetic averaging gives $1.0041,1.0021$ and $1.0040,1.0020$. The temperature maximum-norm values and all ten scalar rows are retained in the supplementary table. The harmonic bottom mean-flux errors are $4.36\times10^{-14}$ and $3.52\times10^{-13}$ at $n=128$ and $n=256$, so no meaningful order is assigned near roundoff; arithmetic mean-flux orders are $1.0041$ and $1.0020$.
+
+The four fine-grid systems have true linear-system residuals between $1.92\times10^{-15}$ and $2.71\times10^{-15}$, with heat-balance errors below $2.5\times10^{-12}$. These diagnostics are small relative to the displayed discretisation errors, but a small algebraic residual alone does not prove small continuous-solution error. The near-roundoff mean-flux error is specific to this aligned configuration and its uniform mode; local flux errors remain finite. The conclusion is limited to this aligned two-layer model, illustrative conductivities, one cosine mode and the tested platform.
+
+\textbf{References.} Eymard, Gallouët and Herbin, \emph{Finite Volume Methods}, \emph{Handbook of Numerical Analysis} VII (2000), DOI 10.1016/S1570-8659(00)07005-8; Patankar, \emph{Numerical Heat Transfer and Fluid Flow} (1980).
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "length_x": 1.0,
+  "height_bottom": 0.5,
+  "height_top": 0.5,
+  "conductivity_bottom": 1.0,
+  "conductivity_top": 4.0,
+  "bottom_temperature": 0.0,
+  "top_mean_temperature": 1.0,
+  "top_cosine_amplitude": 0.25,
+  "top_cosine_mode": 1,
+  "grids": [[128, 64], [256, 128]],
+  "interface_average_methods": ["harmonic", "arithmetic"],
+  "material_note": "illustrative conductivity ratio and temperatures; not a real-material experiment",
+  "protocol_note": "Extension only; uses the existing solve_fv implementation and does not overwrite validation.json."
+}

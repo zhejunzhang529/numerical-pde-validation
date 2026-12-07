@@ -1,0 +1,2769 @@
+{
+  "status": "formal_openmp_thread_benchmark",
+  "config": {
+    "interior_points": [
+      128,
+      256
+    ],
+    "epsilons": [
+      0.01,
+      0.0001
+    ],
+    "rhs_mode": "wide_144",
+    "wide_seed": 20261027,
+    "rhs_semantics": "Each of the four (n, epsilon) cases uses the same seed-generated 12x12=144 sine-mode coefficient set; it is not four independent random RHS draws. The discrete RHS vector differs by grid and epsilon because b=A u is formed for each case.",
+    "rtol": 1e-10,
+    "atol": 0.0,
+    "maxiter": 10000,
+    "warmup": 1,
+    "repeats": 7,
+    "thread_counts": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      12
+    ],
+    "timing_scope": "solver only; input/output excluded; preconditioner setup reported separately; total is setup plus median solve",
+    "rhs_purpose": "fixed-seed wide-band algorithm stress test, not a physical application model"
+  },
+  "compiler": {
+    "command_serial": "clang++ -std=c++17 -O2 -Wall -Wextra -pedantic src/cpp_serial.cpp -o build/cpp_serial",
+    "command_openmp": "clang++ -std=c++17 -O2 -Wall -Wextra -pedantic -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -Wl,-rpath,/opt/homebrew/opt/libomp/lib src/cpp_serial.cpp -lomp -o build/cpp_serial_openmp",
+    "version": "Apple clang version 15.0.0 (clang-1500.3.9.4)\nTarget: arm64-apple-darwin23.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "libomp_prefix": "/opt/homebrew/opt/libomp"
+  },
+  "platform": "macOS-14.4-arm64-arm-64bit",
+  "representations": {
+    "cpp": "matrix-free five-point stencil; no sparse matrix storage; row-major k=row*n+column",
+    "fairness": "same saved RHS, source, flags, tolerance, initial vector, warm-up and repeat counts; input/output excluded from solve timing"
+  },
+  "timing_note": "The current benchmark reports preconditioner setup and solver total time; individual preconditioner-apply time is not separately instrumented.",
+  "cases": [
+    {
+      "tag": "n128_eps1e-02",
+      "n": 128,
+      "epsilon": 0.01,
+      "rhs_file": "results/openmp_benchmark_cases/n128_eps1e-02.txt",
+      "rhs_purpose": "fixed-seed wide-band algorithm stress test, not a physical application model",
+      "runs": [
+        {
+          "label": "serial_cpp",
+          "implementation": "serial_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": null,
+            "OMP_PROC_BIND": null,
+            "OMP_PLACES": null
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_serial_cpp.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.053583792,
+                  0.053419375,
+                  0.053399542,
+                  0.0541065,
+                  0.053295708,
+                  0.053387583,
+                  0.053362375
+                ],
+                "median_solve_seconds": 0.053399542,
+                "std_solve_seconds": 0.0002575541032281046,
+                "median_total_seconds": 0.053399542,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.565540034114005e-11,
+                "stopping_threshold_l2": 4.05512770420856e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.053386042,
+                  0.053439792,
+                  0.053432708,
+                  0.053368,
+                  0.053447791,
+                  0.053738208,
+                  0.053833125
+                ],
+                "median_solve_seconds": 0.053439792,
+                "std_solve_seconds": 0.00017153654864185495,
+                "median_total_seconds": 0.053439792,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.633343176139556e-11,
+                "stopping_threshold_l2": 4.05512770420856e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 8.75e-07,
+                "repeat_times_seconds": [
+                  0.010269584,
+                  0.010237416,
+                  0.010331583,
+                  0.010225,
+                  0.01028775,
+                  0.010348375,
+                  0.010257834
+                ],
+                "median_solve_seconds": 0.010269584,
+                "std_solve_seconds": 4.2817499047631094e-05,
+                "median_total_seconds": 0.010270459,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.673450306290064e-11,
+                "stopping_threshold_l2": 4.05512770420856e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 8.75e-07,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "jacobi_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "line_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            }
+          }
+        },
+        {
+          "label": "openmp_1t",
+          "implementation": "openmp_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_openmp_1t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.055667708,
+                  0.055648042,
+                  0.055610875,
+                  0.055532417,
+                  0.055471666,
+                  0.055506667,
+                  0.055473125
+                ],
+                "median_solve_seconds": 0.055532417,
+                "std_solve_seconds": 7.642285723418596e-05,
+                "median_total_seconds": 0.055532417,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.565540034114005e-11,
+                "stopping_threshold_l2": 4.05512770420856e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.1e-08,
+                "repeat_times_seconds": [
+                  0.054786583,
+                  0.054876292,
+                  0.054825708,
+                  0.055241458,
+                  0.054914667,
+                  0.054865416,
+                  0.054015584
+                ],
+                "median_solve_seconds": 0.054865416,
+                "std_solve_seconds": 0.0003450661045515896,
+                "median_total_seconds": 0.054865457,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.61192384997009e-11,
+                "stopping_threshold_l2": 4.05512770420856e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.084e-06,
+                "repeat_times_seconds": [
+                  0.009712334,
+                  0.009774708,
+                  0.00970625,
+                  0.0097225,
+                  0.009706375,
+                  0.009754083,
+                  0.009740333
+                ],
+                "median_solve_seconds": 0.0097225,
+                "std_solve_seconds": 2.4407015624067563e-05,
+                "median_total_seconds": 0.009723584,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.671337901516344e-11,
+                "stopping_threshold_l2": 4.05512770420856e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 4.1e-08,
+            "line_setup_seconds": 1.084e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.9615922534039892,
+              "total": 0.9615922534039892
+            },
+            "jacobi_pcg": {
+              "solve": 0.974015981214833,
+              "total": 0.9740152533496622
+            },
+            "line_pcg": {
+              "solve": 1.0562698894317304,
+              "total": 1.0562421222462828
+            }
+          }
+        },
+        {
+          "label": "openmp_2t",
+          "implementation": "openmp_cpp",
+          "threads": 2,
+          "environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_openmp_2t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.0628825,
+                  0.062071584,
+                  0.062604083,
+                  0.062644208,
+                  0.064347042,
+                  0.064251375,
+                  0.064224584
+                ],
+                "median_solve_seconds": 0.0628825,
+                "std_solve_seconds": 0.0008826216724032762,
+                "median_total_seconds": 0.0628825,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.611050649803712e-11,
+                "stopping_threshold_l2": 4.055127704208564e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.068174833,
+                  0.069876667,
+                  0.068201167,
+                  0.06833125,
+                  0.06784675,
+                  0.068681084,
+                  0.069415375
+                ],
+                "median_solve_seconds": 0.06833125,
+                "std_solve_seconds": 0.0006830027351599123,
+                "median_total_seconds": 0.068331292,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.530905765057337e-11,
+                "stopping_threshold_l2": 4.055127704208564e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.041e-06,
+                "repeat_times_seconds": [
+                  0.009399375,
+                  0.009338417,
+                  0.009428666,
+                  0.009399,
+                  0.009288917,
+                  0.009438541,
+                  0.009441209
+                ],
+                "median_solve_seconds": 0.009399375,
+                "std_solve_seconds": 5.2805151963784384e-05,
+                "median_total_seconds": 0.009400416,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.670956540310402e-11,
+                "stopping_threshold_l2": 4.055127704208564e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.041e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.8491955949588519,
+              "total": 0.8491955949588519
+            },
+            "jacobi_pcg": {
+              "solve": 0.7820695801701272,
+              "total": 0.7820690994690983
+            },
+            "line_pcg": {
+              "solve": 1.0925815812221558,
+              "total": 1.092553669965244
+            }
+          }
+        },
+        {
+          "label": "openmp_4t",
+          "implementation": "openmp_cpp",
+          "threads": 4,
+          "environment": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_openmp_4t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.064107708,
+                  0.064451583,
+                  0.063994,
+                  0.097801041,
+                  0.064196625,
+                  0.06347825,
+                  0.063559333
+                ],
+                "median_solve_seconds": 0.064107708,
+                "std_solve_seconds": 0.011844594945731826,
+                "median_total_seconds": 0.064107708,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.524656293692813e-11,
+                "stopping_threshold_l2": 4.055127704208568e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.0696445,
+                  0.069910708,
+                  0.069491916,
+                  0.06957725,
+                  0.049385208,
+                  0.0687545,
+                  0.0698385
+                ],
+                "median_solve_seconds": 0.06957725,
+                "std_solve_seconds": 0.0070600751346378676,
+                "median_total_seconds": 0.06957725,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.652069854653741e-11,
+                "stopping_threshold_l2": 4.055127704208568e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 4.792e-06,
+                "repeat_times_seconds": [
+                  0.008333833,
+                  0.008311917,
+                  0.008372542,
+                  0.008437333,
+                  0.008379083,
+                  0.008414667,
+                  0.008275084
+                ],
+                "median_solve_seconds": 0.008372542,
+                "std_solve_seconds": 5.304298779830778e-05,
+                "median_total_seconds": 0.008377334,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.669094609087075e-11,
+                "stopping_threshold_l2": 4.055127704208568e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 4.792e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.8329660140087991,
+              "total": 0.8329660140087991
+            },
+            "jacobi_pcg": {
+              "solve": 0.7680641589025149,
+              "total": 0.7680641589025149
+            },
+            "line_pcg": {
+              "solve": 1.226578976850758,
+              "total": 1.2259817980278689
+            }
+          }
+        },
+        {
+          "label": "openmp_6t",
+          "implementation": "openmp_cpp",
+          "threads": 6,
+          "environment": {
+            "OMP_NUM_THREADS": "6",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_openmp_6t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.115468916,
+                  0.116115416,
+                  0.116229083,
+                  0.116105958,
+                  0.115939791,
+                  0.116631208,
+                  0.115551375
+                ],
+                "median_solve_seconds": 0.116105958,
+                "std_solve_seconds": 0.00037074081574037124,
+                "median_total_seconds": 0.116105958,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.584167743095744e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.124784042,
+                  0.125568958,
+                  0.125412167,
+                  0.1251355,
+                  0.121597833,
+                  0.124766417,
+                  0.122645292
+                ],
+                "median_solve_seconds": 0.124784042,
+                "std_solve_seconds": 0.0014158132859685782,
+                "median_total_seconds": 0.124784042,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.668853641773405e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.042e-06,
+                "repeat_times_seconds": [
+                  0.013392333,
+                  0.013336291,
+                  0.0136005,
+                  0.013541791,
+                  0.013874792,
+                  0.013306,
+                  0.013300875
+                ],
+                "median_solve_seconds": 0.013392333,
+                "std_solve_seconds": 0.00019452902287298517,
+                "median_total_seconds": 0.013393374999999999,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.676912021350258e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.042e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.4599207734025157,
+              "total": 0.4599207734025157
+            },
+            "jacobi_pcg": {
+              "solve": 0.42825822231339483,
+              "total": 0.42825822231339483
+            },
+            "line_pcg": {
+              "solve": 0.7668256158206341,
+              "total": 0.7668312878568695
+            }
+          }
+        },
+        {
+          "label": "openmp_8t",
+          "implementation": "openmp_cpp",
+          "threads": 8,
+          "environment": {
+            "OMP_NUM_THREADS": "8",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_openmp_8t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.120722041,
+                  0.120552417,
+                  0.120916709,
+                  0.123021417,
+                  0.122426208,
+                  0.124916708,
+                  0.121808833
+                ],
+                "median_solve_seconds": 0.121808833,
+                "std_solve_seconds": 0.0014467652991965864,
+                "median_total_seconds": 0.121808833,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.528904579568258e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.1e-08,
+                "repeat_times_seconds": [
+                  0.133579458,
+                  0.133298458,
+                  0.1333045,
+                  0.13318975,
+                  0.149035459,
+                  0.132858459,
+                  0.132888583
+                ],
+                "median_solve_seconds": 0.133298458,
+                "std_solve_seconds": 0.005550824849846624,
+                "median_total_seconds": 0.13329849900000001,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.660054077436695e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 6.25e-06,
+                "repeat_times_seconds": [
+                  0.012741541,
+                  0.011198875,
+                  0.011146792,
+                  0.011203958,
+                  0.011107,
+                  0.011158917,
+                  0.011231584
+                ],
+                "median_solve_seconds": 0.011198875,
+                "std_solve_seconds": 0.0005496811921666178,
+                "median_total_seconds": 0.011205125,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.671196882142577e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.1e-08,
+            "line_setup_seconds": 6.25e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.4383880929226208,
+              "total": 0.4383880929226208
+            },
+            "jacobi_pcg": {
+              "solve": 0.40090330227225884,
+              "total": 0.4009031789622777
+            },
+            "line_pcg": {
+              "solve": 0.917019254166155,
+              "total": 0.9165858479936636
+            }
+          }
+        },
+        {
+          "label": "openmp_12t",
+          "implementation": "openmp_cpp",
+          "threads": 12,
+          "environment": {
+            "OMP_NUM_THREADS": "12",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-02_openmp_12t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.117935792,
+                  0.117421708,
+                  0.117214584,
+                  0.138044667,
+                  0.151880125,
+                  0.150924875,
+                  0.150104375
+                ],
+                "median_solve_seconds": 0.138044667,
+                "std_solve_seconds": 0.015547836976048036,
+                "median_total_seconds": 0.138044667,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.536524523168974e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.163321959,
+                  0.164019458,
+                  0.163679458,
+                  0.164576041,
+                  0.163513667,
+                  0.164409084,
+                  0.163312291
+                ],
+                "median_solve_seconds": 0.163679458,
+                "std_solve_seconds": 0.00047458231777410545,
+                "median_total_seconds": 0.163679458,
+                "iterations": 699,
+                "converged": 1,
+                "true_relative_residual": 9.651766138784934e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.209e-06,
+                "repeat_times_seconds": [
+                  0.017199042,
+                  0.017287917,
+                  0.016782042,
+                  0.016668917,
+                  0.016915916,
+                  0.016893541,
+                  0.016205167
+                ],
+                "median_solve_seconds": 0.016893541,
+                "std_solve_seconds": 0.0003323209231671911,
+                "median_total_seconds": 0.01689475,
+                "iterations": 67,
+                "converged": 1,
+                "true_relative_residual": 9.673953338364995e-11,
+                "stopping_threshold_l2": 4.055127704208566e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 8.4e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.209e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.3868279967671623,
+              "total": 0.3868279967671623
+            },
+            "jacobi_pcg": {
+              "solve": 0.3264905239361191,
+              "total": 0.3264905239361191
+            },
+            "line_pcg": {
+              "solve": 0.6079000252226575,
+              "total": 0.6079083147131504
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tag": "n128_eps1e-04",
+      "n": 128,
+      "epsilon": 0.0001,
+      "rhs_file": "results/openmp_benchmark_cases/n128_eps1e-04.txt",
+      "rhs_purpose": "fixed-seed wide-band algorithm stress test, not a physical application model",
+      "runs": [
+        {
+          "label": "serial_cpp",
+          "implementation": "serial_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": null,
+            "OMP_PROC_BIND": null,
+            "OMP_PLACES": null
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_serial_cpp.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.024482334,
+                  0.024474333,
+                  0.024490417,
+                  0.024266416,
+                  0.0244795,
+                  0.024371666,
+                  0.024549875
+                ],
+                "median_solve_seconds": 0.0244795,
+                "std_solve_seconds": 8.764870015637478e-05,
+                "median_total_seconds": 0.0244795,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.840363318890263e-11,
+                "stopping_threshold_l2": 4.034631195061571e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.023324958,
+                  0.023415709,
+                  0.023782334,
+                  0.0234765,
+                  0.024316459,
+                  0.023077458,
+                  0.023198833
+                ],
+                "median_solve_seconds": 0.023415709,
+                "std_solve_seconds": 0.0003877853354560683,
+                "median_total_seconds": 0.023415751,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.968957050428204e-11,
+                "stopping_threshold_l2": 4.034631195061571e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 9.17e-07,
+                "repeat_times_seconds": [
+                  0.001291375,
+                  0.001173958,
+                  0.001185667,
+                  0.00117125,
+                  0.001171333,
+                  0.00124025,
+                  0.001174916
+                ],
+                "median_solve_seconds": 0.001174916,
+                "std_solve_seconds": 4.3292535191015384e-05,
+                "median_total_seconds": 0.001175833,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.388915826695578e-12,
+                "stopping_threshold_l2": 4.034631195061571e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 9.17e-07,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "jacobi_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "line_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            }
+          }
+        },
+        {
+          "label": "openmp_1t",
+          "implementation": "openmp_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_openmp_1t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.025659125,
+                  0.025663667,
+                  0.025672791,
+                  0.025699041,
+                  0.02562725,
+                  0.025720125,
+                  0.025732125
+                ],
+                "median_solve_seconds": 0.025672791,
+                "std_solve_seconds": 3.422229312978914e-05,
+                "median_total_seconds": 0.025672791,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.846834953957759e-11,
+                "stopping_threshold_l2": 4.034631195061572e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.024345459,
+                  0.024350708,
+                  0.024353583,
+                  0.024339375,
+                  0.024346042,
+                  0.024347125,
+                  0.024020792
+                ],
+                "median_solve_seconds": 0.024346042,
+                "std_solve_seconds": 0.00011424017956525672,
+                "median_total_seconds": 0.024346042,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.968957050428203e-11,
+                "stopping_threshold_l2": 4.034631195061572e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 9.58e-07,
+                "repeat_times_seconds": [
+                  0.001216167,
+                  0.001301333,
+                  0.001260292,
+                  0.001218833,
+                  0.001221625,
+                  0.001218458,
+                  0.0012395
+                ],
+                "median_solve_seconds": 0.001221625,
+                "std_solve_seconds": 2.925125183994837e-05,
+                "median_total_seconds": 0.001222583,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.3889136383570686e-12,
+                "stopping_threshold_l2": 4.034631195061572e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.1e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 9.58e-07,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.9535192336509108,
+              "total": 0.9535192336509108
+            },
+            "jacobi_pcg": {
+              "solve": 0.9617870945922135,
+              "total": 0.9617888197186221
+            },
+            "line_pcg": {
+              "solve": 0.9617648623759337,
+              "total": 0.9617612873727183
+            }
+          }
+        },
+        {
+          "label": "openmp_2t",
+          "implementation": "openmp_cpp",
+          "threads": 2,
+          "environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_openmp_2t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.028972875,
+                  0.029352208,
+                  0.029134583,
+                  0.028845458,
+                  0.028856,
+                  0.02864275,
+                  0.028641708
+                ],
+                "median_solve_seconds": 0.028856,
+                "std_solve_seconds": 0.00023892839425225127,
+                "median_total_seconds": 0.028856,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.864076237619173e-11,
+                "stopping_threshold_l2": 4.0346311950615675e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 8.3e-08,
+                "repeat_times_seconds": [
+                  0.035260417,
+                  0.031188542,
+                  0.030238834,
+                  0.028826167,
+                  0.029627625,
+                  0.029693458,
+                  0.029752958
+                ],
+                "median_solve_seconds": 0.029752958,
+                "std_solve_seconds": 0.001993062897103689,
+                "median_total_seconds": 0.029753041,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.911910024894154e-11,
+                "stopping_threshold_l2": 4.0346311950615675e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.083e-06,
+                "repeat_times_seconds": [
+                  0.0011755,
+                  0.001206791,
+                  0.001171625,
+                  0.001223208,
+                  0.001158166,
+                  0.001213333,
+                  0.001167333
+                ],
+                "median_solve_seconds": 0.0011755,
+                "std_solve_seconds": 2.383289631529309e-05,
+                "median_total_seconds": 0.001176583,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.3889196438415905e-12,
+                "stopping_threshold_l2": 4.0346311950615675e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 8.3e-08,
+            "line_setup_seconds": 1.083e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.8483331023010813,
+              "total": 0.8483331023010813
+            },
+            "jacobi_pcg": {
+              "solve": 0.7870044047385137,
+              "total": 0.7870036209071872
+            },
+            "line_pcg": {
+              "solve": 0.9995031901318588,
+              "total": 0.9993625609073054
+            }
+          }
+        },
+        {
+          "label": "openmp_4t",
+          "implementation": "openmp_cpp",
+          "threads": 4,
+          "environment": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_openmp_4t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.029542834,
+                  0.029536417,
+                  0.029692708,
+                  0.029451166,
+                  0.029727542,
+                  0.0296455,
+                  0.02942325
+                ],
+                "median_solve_seconds": 0.029542834,
+                "std_solve_seconds": 0.00010887493066273933,
+                "median_total_seconds": 0.029542834,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.866162189512699e-11,
+                "stopping_threshold_l2": 4.034631195061568e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.030321084,
+                  0.026219791,
+                  0.030444334,
+                  0.030184,
+                  0.030249791,
+                  0.030395667,
+                  0.030413334
+                ],
+                "median_solve_seconds": 0.030321084,
+                "std_solve_seconds": 0.001442497239405501,
+                "median_total_seconds": 0.030321084,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.953159234823062e-11,
+                "stopping_threshold_l2": 4.034631195061568e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.084e-06,
+                "repeat_times_seconds": [
+                  0.001071875,
+                  0.001117958,
+                  0.001048625,
+                  0.001058458,
+                  0.001059583,
+                  0.001072083,
+                  0.001067125
+                ],
+                "median_solve_seconds": 0.001067125,
+                "std_solve_seconds": 2.0736645773084125e-05,
+                "median_total_seconds": 0.0010682089999999999,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.388915021733813e-12,
+                "stopping_threshold_l2": 4.034631195061568e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.084e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.8286104169965549,
+              "total": 0.8286104169965549
+            },
+            "jacobi_pcg": {
+              "solve": 0.7722583071238481,
+              "total": 0.7722596922985998
+            },
+            "line_pcg": {
+              "solve": 1.1010106594822537,
+              "total": 1.1007518191664742
+            }
+          }
+        },
+        {
+          "label": "openmp_6t",
+          "implementation": "openmp_cpp",
+          "threads": 6,
+          "environment": {
+            "OMP_NUM_THREADS": "6",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_openmp_6t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.050963334,
+                  0.052919333,
+                  0.053116,
+                  0.05278525,
+                  0.052979416,
+                  0.0530765,
+                  0.053108917
+                ],
+                "median_solve_seconds": 0.052979416,
+                "std_solve_seconds": 0.0007202319544981353,
+                "median_total_seconds": 0.052979416,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.860299010138425e-11,
+                "stopping_threshold_l2": 4.034631195061569e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.05382375,
+                  0.053470958,
+                  0.0536755,
+                  0.053533416,
+                  0.053475167,
+                  0.053916667,
+                  0.054242333
+                ],
+                "median_solve_seconds": 0.0536755,
+                "std_solve_seconds": 0.0002617704923747561,
+                "median_total_seconds": 0.0536755,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.953869902930258e-11,
+                "stopping_threshold_l2": 4.034631195061569e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.084e-06,
+                "repeat_times_seconds": [
+                  0.001700125,
+                  0.001775792,
+                  0.001706,
+                  0.00169175,
+                  0.001747917,
+                  0.001728084,
+                  0.001707167
+                ],
+                "median_solve_seconds": 0.001707167,
+                "std_solve_seconds": 2.7955916951003936e-05,
+                "median_total_seconds": 0.001708251,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.388914358602142e-12,
+                "stopping_threshold_l2": 4.034631195061569e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.084e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.4620568108942537,
+              "total": 0.4620568108942537
+            },
+            "jacobi_pcg": {
+              "solve": 0.43624575458076775,
+              "total": 0.4362465370606701
+            },
+            "line_pcg": {
+              "solve": 0.688225580742833,
+              "total": 0.6883256617440879
+            }
+          }
+        },
+        {
+          "label": "openmp_8t",
+          "implementation": "openmp_cpp",
+          "threads": 8,
+          "environment": {
+            "OMP_NUM_THREADS": "8",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_openmp_8t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.07125575,
+                  0.05578125,
+                  0.055435833,
+                  0.055368625,
+                  0.055366042,
+                  0.055298292,
+                  0.055558625
+                ],
+                "median_solve_seconds": 0.055435833,
+                "std_solve_seconds": 0.005526545130073619,
+                "median_total_seconds": 0.055435833,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.847675393709489e-11,
+                "stopping_threshold_l2": 4.034631195061567e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.057047417,
+                  0.053360375,
+                  0.057414125,
+                  0.057210625,
+                  0.056959083,
+                  0.057054792,
+                  0.057647083
+                ],
+                "median_solve_seconds": 0.057054792,
+                "std_solve_seconds": 0.0013694827981919724,
+                "median_total_seconds": 0.057054834,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.967817646658091e-11,
+                "stopping_threshold_l2": 4.034631195061567e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.041e-06,
+                "repeat_times_seconds": [
+                  0.001770917,
+                  0.001802,
+                  0.001802417,
+                  0.001806667,
+                  0.001816834,
+                  0.001776833,
+                  0.001801125
+                ],
+                "median_solve_seconds": 0.001802,
+                "std_solve_seconds": 1.5327533122869202e-05,
+                "median_total_seconds": 0.001803041,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.38892710445217e-12,
+                "stopping_threshold_l2": 4.034631195061567e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.041e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.4415826131809006,
+              "total": 0.4415826131809006
+            },
+            "jacobi_pcg": {
+              "solve": 0.4104074027646968,
+              "total": 0.410407836783821
+            },
+            "line_pcg": {
+              "solve": 0.6520066592674806,
+              "total": 0.652138803277352
+            }
+          }
+        },
+        {
+          "label": "openmp_12t",
+          "implementation": "openmp_cpp",
+          "threads": 12,
+          "environment": {
+            "OMP_NUM_THREADS": "12",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n128_eps1e-04_openmp_12t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.094913667,
+                  0.094175792,
+                  0.093465041,
+                  0.093084167,
+                  0.093136334,
+                  0.072339208,
+                  0.068888875
+                ],
+                "median_solve_seconds": 0.093136334,
+                "std_solve_seconds": 0.01051118102361026,
+                "median_total_seconds": 0.093136334,
+                "iterations": 321,
+                "converged": 1,
+                "true_relative_residual": 8.86526306949433e-11,
+                "stopping_threshold_l2": 4.034631195061568e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.070348834,
+                  0.070890584,
+                  0.071344416,
+                  0.070659125,
+                  0.071651417,
+                  0.0648255,
+                  0.071324458
+                ],
+                "median_solve_seconds": 0.070890584,
+                "std_solve_seconds": 0.0022122302170538783,
+                "median_total_seconds": 0.070890584,
+                "iterations": 303,
+                "converged": 1,
+                "true_relative_residual": 9.926720128286422e-11,
+                "stopping_threshold_l2": 4.034631195061568e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.042e-06,
+                "repeat_times_seconds": [
+                  0.002250542,
+                  0.002198958,
+                  0.002227584,
+                  0.002188917,
+                  0.002219291,
+                  0.002256625,
+                  0.0021925
+                ],
+                "median_solve_seconds": 0.002219291,
+                "std_solve_seconds": 2.5334730362303285e-05,
+                "median_total_seconds": 0.002220333,
+                "iterations": 8,
+                "converged": 1,
+                "true_relative_residual": 5.388922732912071e-12,
+                "stopping_threshold_l2": 4.034631195061568e-06
+              }
+            },
+            "n": 128,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.042e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.2628351251188392,
+              "total": 0.2628351251188392
+            },
+            "jacobi_pcg": {
+              "solve": 0.33030774580725697,
+              "total": 0.3303083382695789
+            },
+            "line_pcg": {
+              "solve": 0.5294105189450145,
+              "total": 0.5295750682442678
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tag": "n256_eps1e-02",
+      "n": 256,
+      "epsilon": 0.01,
+      "rhs_file": "results/openmp_benchmark_cases/n256_eps1e-02.txt",
+      "rhs_purpose": "fixed-seed wide-band algorithm stress test, not a physical application model",
+      "runs": [
+        {
+          "label": "serial_cpp",
+          "implementation": "serial_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": null,
+            "OMP_PROC_BIND": null,
+            "OMP_PLACES": null
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_serial_cpp.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.426675584,
+                  0.426409542,
+                  0.433127458,
+                  0.427954833,
+                  0.424790708,
+                  0.423004084,
+                  0.419601167
+                ],
+                "median_solve_seconds": 0.426409542,
+                "std_solve_seconds": 0.003902414952181296,
+                "median_total_seconds": 0.426409542,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.156346606358713e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.430099792,
+                  0.428909292,
+                  0.426008166,
+                  0.423159625,
+                  0.423938458,
+                  0.427145417,
+                  0.429373167
+                ],
+                "median_solve_seconds": 0.427145417,
+                "std_solve_seconds": 0.0025069413090289235,
+                "median_total_seconds": 0.427145459,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.272985522237231e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.667e-06,
+                "repeat_times_seconds": [
+                  0.084804625,
+                  0.085416541,
+                  0.085031667,
+                  0.084730333,
+                  0.084824,
+                  0.084641875,
+                  0.084862458
+                ],
+                "median_solve_seconds": 0.084824,
+                "std_solve_seconds": 0.0002377961650842483,
+                "median_total_seconds": 0.084825667,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.320676471098483e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.1e-08,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.667e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "jacobi_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "line_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            }
+          }
+        },
+        {
+          "label": "openmp_1t",
+          "implementation": "openmp_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_openmp_1t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.443314917,
+                  0.44175425,
+                  0.443176792,
+                  0.442816708,
+                  0.442342542,
+                  0.441327042,
+                  0.441133167
+                ],
+                "median_solve_seconds": 0.442342542,
+                "std_solve_seconds": 0.0008164160392815621,
+                "median_total_seconds": 0.442342542,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.215524457771831e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.444465417,
+                  0.444371584,
+                  0.445679042,
+                  0.445046084,
+                  0.444746833,
+                  0.446286292,
+                  0.444754917
+                ],
+                "median_solve_seconds": 0.444754917,
+                "std_solve_seconds": 0.000644215673482863,
+                "median_total_seconds": 0.444754917,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.272985522237231e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.75e-06,
+                "repeat_times_seconds": [
+                  0.08716825,
+                  0.087248792,
+                  0.0869965,
+                  0.087050709,
+                  0.086981541,
+                  0.087203667,
+                  0.086973583
+                ],
+                "median_solve_seconds": 0.087050709,
+                "std_solve_seconds": 0.0001068065926616914,
+                "median_total_seconds": 0.087052459,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.325870631180786e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.75e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.9639804032233462,
+              "total": 0.9639804032233462
+            },
+            "jacobi_pcg": {
+              "solve": 0.9604062837151276,
+              "total": 0.9604063781491593
+            },
+            "line_pcg": {
+              "solve": 0.9744205529675811,
+              "total": 0.9744201137385446
+            }
+          }
+        },
+        {
+          "label": "openmp_2t",
+          "implementation": "openmp_cpp",
+          "threads": 2,
+          "environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_openmp_2t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.320137,
+                  0.335195542,
+                  0.320395292,
+                  0.319586792,
+                  0.319224625,
+                  0.345136667,
+                  0.319996958
+                ],
+                "median_solve_seconds": 0.320137,
+                "std_solve_seconds": 0.009553274308344862,
+                "median_total_seconds": 0.320137,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.145331677436613e-11,
+                "stopping_threshold_l2": 8.109203475023443e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.394696708,
+                  0.326975041,
+                  0.326588625,
+                  0.32812125,
+                  0.327562959,
+                  0.326670167,
+                  0.32736175
+                ],
+                "median_solve_seconds": 0.32736175,
+                "std_solve_seconds": 0.02361944795933673,
+                "median_total_seconds": 0.327361792,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.28055841788413e-11,
+                "stopping_threshold_l2": 8.109203475023443e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.791e-06,
+                "repeat_times_seconds": [
+                  0.057525875,
+                  0.058064,
+                  0.058725041,
+                  0.058529084,
+                  0.058392291,
+                  0.058413417,
+                  0.059035666
+                ],
+                "median_solve_seconds": 0.058413417,
+                "std_solve_seconds": 0.0004474911870421686,
+                "median_total_seconds": 0.058415208,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.311649707288132e-11,
+                "stopping_threshold_l2": 8.109203475023443e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.791e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.3319595735575707,
+              "total": 1.3319595735575707
+            },
+            "jacobi_pcg": {
+              "solve": 1.3048116250600446,
+              "total": 1.3048115859531952
+            },
+            "line_pcg": {
+              "solve": 1.452132136012519,
+              "total": 1.4521161509858869
+            }
+          }
+        },
+        {
+          "label": "openmp_4t",
+          "implementation": "openmp_cpp",
+          "threads": 4,
+          "environment": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_openmp_4t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.245059917,
+                  0.242566667,
+                  0.31107775,
+                  0.242483959,
+                  0.242382125,
+                  0.503202375,
+                  0.242493833
+                ],
+                "median_solve_seconds": 0.242566667,
+                "std_solve_seconds": 0.09019902726049955,
+                "median_total_seconds": 0.242566667,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.23722484920225e-11,
+                "stopping_threshold_l2": 8.109203475023444e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.1e-08,
+                "repeat_times_seconds": [
+                  0.523333666,
+                  0.242182416,
+                  0.242419208,
+                  0.24270175,
+                  0.306674333,
+                  0.241554791,
+                  0.2425975
+                ],
+                "median_solve_seconds": 0.2425975,
+                "std_solve_seconds": 0.0971636118361053,
+                "median_total_seconds": 0.242597541,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.313766644929832e-11,
+                "stopping_threshold_l2": 8.109203475023444e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 2.334e-06,
+                "repeat_times_seconds": [
+                  0.038580917,
+                  0.038632625,
+                  0.038726458,
+                  0.038630708,
+                  0.038884583,
+                  0.038689917,
+                  0.038887625
+                ],
+                "median_solve_seconds": 0.038689917,
+                "std_solve_seconds": 0.00011406551498456545,
+                "median_total_seconds": 0.038692251,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.334035942122196e-11,
+                "stopping_threshold_l2": 8.109203475023444e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 4.1e-08,
+            "line_setup_seconds": 2.334e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.7579065882123035,
+              "total": 1.7579065882123035
+            },
+            "jacobi_pcg": {
+              "solve": 1.7607164830635107,
+              "total": 1.7607163586212937
+            },
+            "line_pcg": {
+              "solve": 2.1924058405191205,
+              "total": 2.1923166734341715
+            }
+          }
+        },
+        {
+          "label": "openmp_6t",
+          "implementation": "openmp_cpp",
+          "threads": 6,
+          "environment": {
+            "OMP_NUM_THREADS": "6",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_openmp_6t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.320008083,
+                  0.321981333,
+                  0.3193725,
+                  0.324297875,
+                  0.31814725,
+                  0.385747083,
+                  0.493255625
+                ],
+                "median_solve_seconds": 0.321981333,
+                "std_solve_seconds": 0.06087932640778954,
+                "median_total_seconds": 0.321981333,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.189681044375291e-11,
+                "stopping_threshold_l2": 8.109203475023441e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.332765417,
+                  0.33247075,
+                  0.332754167,
+                  0.333583542,
+                  0.338482125,
+                  0.343189166,
+                  0.359009167
+                ],
+                "median_solve_seconds": 0.333583542,
+                "std_solve_seconds": 0.009007569967922823,
+                "median_total_seconds": 0.333583584,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.322037104001585e-11,
+                "stopping_threshold_l2": 8.109203475023441e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.708e-06,
+                "repeat_times_seconds": [
+                  0.043945875,
+                  0.044168125,
+                  0.043919583,
+                  0.043694459,
+                  0.04402625,
+                  0.060998542,
+                  0.045638041
+                ],
+                "median_solve_seconds": 0.04402625,
+                "std_solve_seconds": 0.005897306412756019,
+                "median_total_seconds": 0.044027958000000006,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.300141420050888e-11,
+                "stopping_threshold_l2": 8.109203475023441e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.708e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.3243300101499984,
+              "total": 1.3243300101499984
+            },
+            "jacobi_pcg": {
+              "solve": 1.2804750931027646,
+              "total": 1.2804750577894146
+            },
+            "line_pcg": {
+              "solve": 1.926668748757843,
+              "total": 1.9266318687775614
+            }
+          }
+        },
+        {
+          "label": "openmp_8t",
+          "implementation": "openmp_cpp",
+          "threads": 8,
+          "environment": {
+            "OMP_NUM_THREADS": "8",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_openmp_8t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.35482225,
+                  0.364543541,
+                  0.340589875,
+                  0.336102625,
+                  0.352366208,
+                  0.337124583,
+                  0.33596725
+                ],
+                "median_solve_seconds": 0.340589875,
+                "std_solve_seconds": 0.010480231573404827,
+                "median_total_seconds": 0.340589875,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.180440385907757e-11,
+                "stopping_threshold_l2": 8.109203475023438e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.560890542,
+                  0.356173916,
+                  0.351512916,
+                  0.354095125,
+                  0.351134083,
+                  0.352719041,
+                  0.355913167
+                ],
+                "median_solve_seconds": 0.354095125,
+                "std_solve_seconds": 0.07256266839148268,
+                "median_total_seconds": 0.354095167,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.277834088168045e-11,
+                "stopping_threshold_l2": 8.109203475023438e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.792e-06,
+                "repeat_times_seconds": [
+                  0.048771459,
+                  0.048923084,
+                  0.048846875,
+                  0.048592375,
+                  0.048720834,
+                  0.048316459,
+                  0.048475958
+                ],
+                "median_solve_seconds": 0.048720834,
+                "std_solve_seconds": 0.00019878914724103097,
+                "median_total_seconds": 0.048722626,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.330823911835841e-11,
+                "stopping_threshold_l2": 8.109203475023438e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.792e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.251973629574279,
+              "total": 1.251973629574279
+            },
+            "jacobi_pcg": {
+              "solve": 1.2063013208668152,
+              "total": 1.2063012963969655
+            },
+            "line_pcg": {
+              "solve": 1.741021099926163,
+              "total": 1.7409912799035092
+            }
+          }
+        },
+        {
+          "label": "openmp_12t",
+          "implementation": "openmp_cpp",
+          "threads": 12,
+          "environment": {
+            "OMP_NUM_THREADS": "12",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-02_openmp_12t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.406443916,
+                  0.387443125,
+                  0.392886833,
+                  0.385723667,
+                  0.387119459,
+                  0.445609375,
+                  0.459732625
+                ],
+                "median_solve_seconds": 0.392886833,
+                "std_solve_seconds": 0.028447720635450698,
+                "median_total_seconds": 0.392886833,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.176632843981923e-11,
+                "stopping_threshold_l2": 8.109203475023438e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.411116792,
+                  0.431797792,
+                  0.405827958,
+                  0.427667708,
+                  0.588285416,
+                  0.406552625,
+                  0.408283709
+                ],
+                "median_solve_seconds": 0.411116792,
+                "std_solve_seconds": 0.0613357424569383,
+                "median_total_seconds": 0.411116792,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.278443999352303e-11,
+                "stopping_threshold_l2": 8.109203475023438e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.75e-06,
+                "repeat_times_seconds": [
+                  0.051017792,
+                  0.055620208,
+                  0.056316333,
+                  0.050600625,
+                  0.050827625,
+                  0.052812708,
+                  0.05111375
+                ],
+                "median_solve_seconds": 0.05111375,
+                "std_solve_seconds": 0.0022305498428356633,
+                "median_total_seconds": 0.0511155,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.327286464349796e-11,
+                "stopping_threshold_l2": 8.109203475023438e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.75e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0853240836401357,
+              "total": 1.0853240836401357
+            },
+            "jacobi_pcg": {
+              "solve": 1.038988008546243,
+              "total": 1.0389881107069934
+            },
+            "line_pcg": {
+              "solve": 1.659514318554205,
+              "total": 1.6594901155226887
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tag": "n256_eps1e-04",
+      "n": 256,
+      "epsilon": 0.0001,
+      "rhs_file": "results/openmp_benchmark_cases/n256_eps1e-04.txt",
+      "rhs_purpose": "fixed-seed wide-band algorithm stress test, not a physical application model",
+      "runs": [
+        {
+          "label": "serial_cpp",
+          "implementation": "serial_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": null,
+            "OMP_PROC_BIND": null,
+            "OMP_PLACES": null
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_serial_cpp.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.199433375,
+                  0.198931167,
+                  0.199057417,
+                  0.202436541,
+                  0.198987916,
+                  0.199246709,
+                  0.199000916
+                ],
+                "median_solve_seconds": 0.199057417,
+                "std_solve_seconds": 0.001175476907502047,
+                "median_total_seconds": 0.199057417,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.395239563788392e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.200307333,
+                  0.200183709,
+                  0.200657458,
+                  0.200892959,
+                  0.201090583,
+                  0.207590875,
+                  0.201964542
+                ],
+                "median_solve_seconds": 0.200892959,
+                "std_solve_seconds": 0.00242109963378665,
+                "median_total_seconds": 0.20089300100000002,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.352123256919141e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.791e-06,
+                "repeat_times_seconds": [
+                  0.007249667,
+                  0.007229458,
+                  0.0073355,
+                  0.007213083,
+                  0.007257666,
+                  0.007266,
+                  0.007260125
+                ],
+                "median_solve_seconds": 0.007257666,
+                "std_solve_seconds": 3.580139435775062e-05,
+                "median_total_seconds": 0.007259457,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300846043715769e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.791e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "jacobi_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "line_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            }
+          }
+        },
+        {
+          "label": "openmp_1t",
+          "implementation": "openmp_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_openmp_1t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.205344458,
+                  0.20853775,
+                  0.207143583,
+                  0.205459375,
+                  0.205240125,
+                  0.205446292,
+                  0.205058208
+                ],
+                "median_solve_seconds": 0.205446292,
+                "std_solve_seconds": 0.0012090964256784836,
+                "median_total_seconds": 0.205446292,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.392198228468282e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.209496709,
+                  0.207770542,
+                  0.209133625,
+                  0.213389458,
+                  0.207871541,
+                  0.208851916,
+                  0.208812708
+                ],
+                "median_solve_seconds": 0.208851916,
+                "std_solve_seconds": 0.0017566478885199844,
+                "median_total_seconds": 0.208851916,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.352123256919141e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.792e-06,
+                "repeat_times_seconds": [
+                  0.007732375,
+                  0.0075645,
+                  0.007398959,
+                  0.007397208,
+                  0.007445833,
+                  0.007398,
+                  0.007390083
+                ],
+                "median_solve_seconds": 0.007398959,
+                "std_solve_seconds": 0.00011956829050942774,
+                "median_total_seconds": 0.007400751,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300833996836926e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.792e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.9689024565116025,
+              "total": 0.9689024565116025
+            },
+            "jacobi_pcg": {
+              "solve": 0.9618918650475776,
+              "total": 0.9618920661470016
+            },
+            "line_pcg": {
+              "solve": 0.9809036649615169,
+              "total": 0.9809081537806097
+            }
+          }
+        },
+        {
+          "label": "openmp_2t",
+          "implementation": "openmp_cpp",
+          "threads": 2,
+          "environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_openmp_2t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.150202875,
+                  0.149752125,
+                  0.149545584,
+                  0.162523084,
+                  0.149287666,
+                  0.149466,
+                  0.149324209
+                ],
+                "median_solve_seconds": 0.149545584,
+                "std_solve_seconds": 0.0045325597642656285,
+                "median_total_seconds": 0.149545584,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.388635722956682e-11,
+                "stopping_threshold_l2": 8.068270299437668e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.152209709,
+                  0.152213042,
+                  0.152259042,
+                  0.152167833,
+                  0.152257792,
+                  0.152285417,
+                  0.392280334
+                ],
+                "median_solve_seconds": 0.152257792,
+                "std_solve_seconds": 0.08399937798854216,
+                "median_total_seconds": 0.152257792,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.349637404703767e-11,
+                "stopping_threshold_l2": 8.068270299437668e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.792e-06,
+                "repeat_times_seconds": [
+                  0.004753541,
+                  0.004774208,
+                  0.004732083,
+                  0.0047625,
+                  0.005117958,
+                  0.0048835,
+                  0.004861
+                ],
+                "median_solve_seconds": 0.004774208,
+                "std_solve_seconds": 0.0001248122572216987,
+                "median_total_seconds": 0.004776,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300827733581006e-11,
+                "stopping_threshold_l2": 8.068270299437668e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.792e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.3310818793552606,
+              "total": 1.3310818793552606
+            },
+            "jacobi_pcg": {
+              "solve": 1.3194264566768446,
+              "total": 1.319426732524796
+            },
+            "line_pcg": {
+              "solve": 1.520182195664705,
+              "total": 1.5199868090452262
+            }
+          }
+        },
+        {
+          "label": "openmp_4t",
+          "implementation": "openmp_cpp",
+          "threads": 4,
+          "environment": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_openmp_4t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.235878917,
+                  0.113377708,
+                  0.235561041,
+                  0.113242833,
+                  0.112874708,
+                  0.112953208,
+                  0.112917416
+                ],
+                "median_solve_seconds": 0.113242833,
+                "std_solve_seconds": 0.05540650092950755,
+                "median_total_seconds": 0.113242833,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.389114819504989e-11,
+                "stopping_threshold_l2": 8.068270299437643e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.234193292,
+                  0.112804209,
+                  0.23467075,
+                  0.234839916,
+                  0.11335275,
+                  0.235238958,
+                  0.113017542
+                ],
+                "median_solve_seconds": 0.234193292,
+                "std_solve_seconds": 0.06021562572348249,
+                "median_total_seconds": 0.234193292,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.350691034023007e-11,
+                "stopping_threshold_l2": 8.068270299437643e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.792e-06,
+                "repeat_times_seconds": [
+                  0.003222958,
+                  0.00326425,
+                  0.003267666,
+                  0.003248833,
+                  0.003266375,
+                  0.005304917,
+                  0.005264
+                ],
+                "median_solve_seconds": 0.003266375,
+                "std_solve_seconds": 0.0009174371776586144,
+                "median_total_seconds": 0.003268167,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300837782789414e-11,
+                "stopping_threshold_l2": 8.068270299437643e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.792e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.7577926278124814,
+              "total": 1.7577926278124814
+            },
+            "jacobi_pcg": {
+              "solve": 0.8578083397879731,
+              "total": 0.8578085191270125
+            },
+            "line_pcg": {
+              "solve": 2.221932876659906,
+              "total": 2.221262560940123
+            }
+          }
+        },
+        {
+          "label": "openmp_6t",
+          "implementation": "openmp_cpp",
+          "threads": 6,
+          "environment": {
+            "OMP_NUM_THREADS": "6",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_openmp_6t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.14944625,
+                  0.1561075,
+                  0.147364541,
+                  0.147721541,
+                  0.147380917,
+                  0.144687791,
+                  0.161297958
+                ],
+                "median_solve_seconds": 0.147721541,
+                "std_solve_seconds": 0.005479508365000415,
+                "median_total_seconds": 0.147721541,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.391796128925855e-11,
+                "stopping_threshold_l2": 8.068270299437634e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.158207417,
+                  0.16570525,
+                  0.156649375,
+                  0.15546125,
+                  0.154464875,
+                  0.238755375,
+                  0.155474125
+                ],
+                "median_solve_seconds": 0.156649375,
+                "std_solve_seconds": 0.028592658714765185,
+                "median_total_seconds": 0.156649417,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.350031266038211e-11,
+                "stopping_threshold_l2": 8.068270299437634e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.75e-06,
+                "repeat_times_seconds": [
+                  0.003706916,
+                  0.004203041,
+                  0.004228959,
+                  0.003608959,
+                  0.005007209,
+                  0.003658583,
+                  0.00412725
+                ],
+                "median_solve_seconds": 0.00412725,
+                "std_solve_seconds": 0.0004532247192831227,
+                "median_total_seconds": 0.004129,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300842747412791e-11,
+                "stopping_threshold_l2": 8.068270299437634e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.75e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.3475178748643029,
+              "total": 1.3475178748643029
+            },
+            "jacobi_pcg": {
+              "solve": 1.2824370285550133,
+              "total": 1.2824369528295148
+            },
+            "line_pcg": {
+              "solve": 1.7584750136289298,
+              "total": 1.7581634778396709
+            }
+          }
+        },
+        {
+          "label": "openmp_8t",
+          "implementation": "openmp_cpp",
+          "threads": 8,
+          "environment": {
+            "OMP_NUM_THREADS": "8",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_openmp_8t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.172970125,
+                  0.170242958,
+                  0.169552125,
+                  0.169126916,
+                  0.18918425,
+                  0.156747209,
+                  0.155898541
+                ],
+                "median_solve_seconds": 0.169552125,
+                "std_solve_seconds": 0.010328437548469549,
+                "median_total_seconds": 0.169552125,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.39144307393308e-11,
+                "stopping_threshold_l2": 8.068270299437634e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.164198791,
+                  0.195211708,
+                  0.164399125,
+                  0.279171958,
+                  0.1647705,
+                  0.259221334,
+                  0.275290833
+                ],
+                "median_solve_seconds": 0.195211708,
+                "std_solve_seconds": 0.050374699552137595,
+                "median_total_seconds": 0.195211708,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.348567198026099e-11,
+                "stopping_threshold_l2": 8.068270299437634e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.667e-06,
+                "repeat_times_seconds": [
+                  0.004427209,
+                  0.0051615,
+                  0.004106084,
+                  0.004424,
+                  0.004606958,
+                  0.004425292,
+                  0.003997917
+                ],
+                "median_solve_seconds": 0.004425292,
+                "std_solve_seconds": 0.00034955708263452364,
+                "median_total_seconds": 0.004426959,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.430082544455731e-11,
+                "stopping_threshold_l2": 8.068270299437634e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.1e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.667e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.1740190044801857,
+              "total": 1.1740190044801857
+            },
+            "jacobi_pcg": {
+              "solve": 1.0291030238821537,
+              "total": 1.0291032390331833
+            },
+            "line_pcg": {
+              "solve": 1.6400422842153695,
+              "total": 1.6398292823583864
+            }
+          }
+        },
+        {
+          "label": "openmp_12t",
+          "implementation": "openmp_cpp",
+          "threads": 12,
+          "environment": {
+            "OMP_NUM_THREADS": "12",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/openmp_benchmark_cases/n256_eps1e-04_openmp_12t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.205758292,
+                  0.179546208,
+                  0.19660525,
+                  0.261804667,
+                  0.196427375,
+                  0.182347333,
+                  0.184772458
+                ],
+                "median_solve_seconds": 0.196427375,
+                "std_solve_seconds": 0.026272152884620373,
+                "median_total_seconds": 0.196427375,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.390939175263195e-11,
+                "stopping_threshold_l2": 8.068270299437636e-06
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.186843666,
+                  0.188073916,
+                  0.269704833,
+                  0.187841042,
+                  0.188168375,
+                  0.187828208,
+                  0.187903792
+                ],
+                "median_solve_seconds": 0.187903792,
+                "std_solve_seconds": 0.028671772850891092,
+                "median_total_seconds": 0.187903834,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.352038506471133e-11,
+                "stopping_threshold_l2": 8.068270299437636e-06
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.75e-06,
+                "repeat_times_seconds": [
+                  0.004168292,
+                  0.00421025,
+                  0.0045975,
+                  0.004259708,
+                  0.00421675,
+                  0.00423575,
+                  0.004172167
+                ],
+                "median_solve_seconds": 0.00421675,
+                "std_solve_seconds": 0.0001387349239855103,
+                "median_total_seconds": 0.0042185,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300828294868126e-11,
+                "stopping_threshold_l2": 8.068270299437636e-06
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.1e-08,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.75e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0133893862808074,
+              "total": 1.0133893862808074
+            },
+            "jacobi_pcg": {
+              "solve": 1.0691266890452111,
+              "total": 1.069126673594111
+            },
+            "line_pcg": {
+              "solve": 1.72115159779451,
+              "total": 1.7208621547943583
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1302 @@
+{
+  "status": "external_review_postaudit_supplement",
+  "config": {
+    "interior_points": [
+      256
+    ],
+    "epsilons": [
+      0.01,
+      0.0001
+    ],
+    "rhs_mode": "wide_144",
+    "wide_seed": 20261027,
+    "rtol": 1e-10,
+    "atol": 0.0,
+    "maxiter": 10000,
+    "warmup": 1,
+    "repeats": 7,
+    "thread_counts": [
+      1,
+      4
+    ],
+    "timing_scope": "solver only; input/output excluded; preconditioner setup reported separately; total is setup plus median solve",
+    "rhs_purpose": "same fixed-seed wide-band algorithm stress test as the original formal benchmark",
+    "result_status": "external_review_postaudit_supplement",
+    "result_note": "Supplemental n=256 serial/OpenMP-1/OpenMP-4 run after external review; original formal benchmark remains unchanged and no thread was selected from this supplement."
+  },
+  "compiler": {
+    "command_serial": "clang++ -std=c++17 -O2 -Wall -Wextra -pedantic src/cpp_serial.cpp -o build/cpp_serial",
+    "command_openmp": "clang++ -std=c++17 -O2 -Wall -Wextra -pedantic -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -Wl,-rpath,/opt/homebrew/opt/libomp/lib src/cpp_serial.cpp -lomp -o build/cpp_serial_openmp",
+    "version": "Apple clang version 15.0.0 (clang-1500.3.9.4)\nTarget: arm64-apple-darwin23.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "libomp_prefix": "/opt/homebrew/opt/libomp"
+  },
+  "platform": "macOS-14.4-arm64-arm-64bit",
+  "representations": {
+    "cpp": "matrix-free five-point stencil; no sparse matrix storage; row-major k=row*n+column",
+    "fairness": "same saved RHS, source, flags, tolerance, initial vector, warm-up and repeat counts; input/output excluded from solve timing"
+  },
+  "timing_note": "The current benchmark reports preconditioner setup and solver total time; individual preconditioner-apply time is not separately instrumented.",
+  "result_note": "Supplemental n=256 serial/OpenMP-1/OpenMP-4 run after external review; original formal benchmark remains unchanged and no thread was selected from this supplement.",
+  "cases": [
+    {
+      "tag": "n256_eps1e-02",
+      "n": 256,
+      "epsilon": 0.01,
+      "rhs_file": "results/external_review_benchmark_cases/n256_eps1e-02.txt",
+      "rhs_purpose": "same fixed-seed wide-band algorithm stress test as the original formal benchmark",
+      "runs": [
+        {
+          "label": "serial_cpp",
+          "implementation": "serial_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": null,
+            "OMP_PROC_BIND": null,
+            "OMP_PLACES": null
+          },
+          "result_file": "results/external_review_benchmark_cases/n256_eps1e-02_serial_cpp.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.399166959,
+                  0.399186,
+                  0.398484292,
+                  0.39848575,
+                  0.398670125,
+                  0.398812917,
+                  0.398577458
+                ],
+                "median_solve_seconds": 0.398670125,
+                "std_solve_seconds": 0.0002782452268530842,
+                "median_total_seconds": 0.398670125,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.156346606358713e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.156346606358713e-11
+                  }
+                ]
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.4043005,
+                  0.405418166,
+                  0.404549917,
+                  0.401763833,
+                  0.401526875,
+                  0.402068,
+                  0.401696125
+                ],
+                "median_solve_seconds": 0.402068,
+                "std_solve_seconds": 0.0015209511749065567,
+                "median_total_seconds": 0.402068,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.272985522237231e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  }
+                ]
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 2.041e-06,
+                "repeat_times_seconds": [
+                  0.08316075,
+                  0.083264708,
+                  0.083490084,
+                  0.083255583,
+                  0.083179,
+                  0.083187084,
+                  0.083200333
+                ],
+                "median_solve_seconds": 0.083200333,
+                "std_solve_seconds": 0.00010508326424686202,
+                "median_total_seconds": 0.083202374,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.320676471098483e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.320676471098483e-11
+                  }
+                ]
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.2e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 2.041e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "jacobi_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "line_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            }
+          }
+        },
+        {
+          "label": "openmp_1t",
+          "implementation": "openmp_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/external_review_benchmark_cases/n256_eps1e-02_openmp_1t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.412600875,
+                  0.414419875,
+                  0.426991459,
+                  0.41248675,
+                  0.41135775,
+                  0.411014583,
+                  0.41239325
+                ],
+                "median_solve_seconds": 0.41248675,
+                "std_solve_seconds": 0.005212007585706179,
+                "median_total_seconds": 0.41248675,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.215524457771831e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.215524457771831e-11
+                  }
+                ]
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.415474167,
+                  0.415891083,
+                  0.414438042,
+                  0.415306333,
+                  0.416192958,
+                  0.415065792,
+                  0.41486075
+                ],
+                "median_solve_seconds": 0.415306333,
+                "std_solve_seconds": 0.0005562002468111778,
+                "median_total_seconds": 0.415306333,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.272985522237231e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.272985522237231e-11
+                  }
+                ]
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 2.25e-06,
+                "repeat_times_seconds": [
+                  0.084596208,
+                  0.084601792,
+                  0.084940958,
+                  0.08475625,
+                  0.084605709,
+                  0.084593292,
+                  0.085285042
+                ],
+                "median_solve_seconds": 0.084605709,
+                "std_solve_seconds": 0.00024242297646991115,
+                "median_total_seconds": 0.084607959,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.325870631180786e-11,
+                "stopping_threshold_l2": 8.109203475023448e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.325870631180786e-11
+                  }
+                ]
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 2.25e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.9665040755854581,
+              "total": 0.9665040755854581
+            },
+            "jacobi_pcg": {
+              "solve": 0.9681239317869972,
+              "total": 0.9681239317869972
+            },
+            "line_pcg": {
+              "solve": 0.9833891114841907,
+              "total": 0.9833870830048034
+            }
+          }
+        },
+        {
+          "label": "openmp_4t",
+          "implementation": "openmp_cpp",
+          "threads": 4,
+          "environment": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/external_review_benchmark_cases/n256_eps1e-02_openmp_4t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.245051834,
+                  0.244368708,
+                  0.244144041,
+                  0.2452145,
+                  0.2454545,
+                  0.244131959,
+                  0.304753667
+                ],
+                "median_solve_seconds": 0.245051834,
+                "std_solve_seconds": 0.02101051354398837,
+                "median_total_seconds": 0.245051834,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.237284328929663e-11,
+                "stopping_threshold_l2": 8.109203475023444e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237094183919212e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237290363139215e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237154536137916e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237383465279851e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237290652621381e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237287956377668e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.237290678243265e-11
+                  }
+                ]
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.310395416,
+                  0.248976833,
+                  0.248086542,
+                  0.248286375,
+                  0.249263792,
+                  0.251561083,
+                  0.2476965
+                ],
+                "median_solve_seconds": 0.248976833,
+                "std_solve_seconds": 0.021523549052465108,
+                "median_total_seconds": 0.248976833,
+                "iterations": 1400,
+                "converged": 1,
+                "true_relative_residual": 9.313984102020591e-11,
+                "stopping_threshold_l2": 8.109203475023444e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.313829199916673e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.313973416053184e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.313947595804751e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.314285908625779e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.313995019688208e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.314043517282109e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 1400,
+                    "true_relative_residual": 9.313851757757533e-11
+                  }
+                ]
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.875e-06,
+                "repeat_times_seconds": [
+                  0.039010541,
+                  0.038991709,
+                  0.039048,
+                  0.038994625,
+                  0.042190542,
+                  0.038920208,
+                  0.042040167
+                ],
+                "median_solve_seconds": 0.039010541,
+                "std_solve_seconds": 0.0014115379767825117,
+                "median_total_seconds": 0.039012416,
+                "iterations": 141,
+                "converged": 1,
+                "true_relative_residual": 9.334035942122196e-11,
+                "stopping_threshold_l2": 8.109203475023444e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.334035817685917e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.334021550028115e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.33403599380346e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.334035942122196e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.334035942122196e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.334035942122196e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 141,
+                    "true_relative_residual": 9.33403599380346e-11
+                  }
+                ]
+              }
+            },
+            "n": 256,
+            "epsilon": 0.01,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 4.1e-08,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.875e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.62688080514427,
+              "total": 1.62688080514427
+            },
+            "jacobi_pcg": {
+              "solve": 1.6148811724984868,
+              "total": 1.6148811724984868
+            },
+            "line_pcg": {
+              "solve": 2.1327654235812825,
+              "total": 2.1327152360930426
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tag": "n256_eps1e-04",
+      "n": 256,
+      "epsilon": 0.0001,
+      "rhs_file": "results/external_review_benchmark_cases/n256_eps1e-04.txt",
+      "rhs_purpose": "same fixed-seed wide-band algorithm stress test as the original formal benchmark",
+      "runs": [
+        {
+          "label": "serial_cpp",
+          "implementation": "serial_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": null,
+            "OMP_PROC_BIND": null,
+            "OMP_PLACES": null
+          },
+          "result_file": "results/external_review_benchmark_cases/n256_eps1e-04_serial_cpp.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.185759333,
+                  0.185828459,
+                  0.185741459,
+                  0.185372125,
+                  0.188273375,
+                  0.186226459,
+                  0.185427417
+                ],
+                "median_solve_seconds": 0.185759333,
+                "std_solve_seconds": 0.000928849758400665,
+                "median_total_seconds": 0.185759333,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.395239563788392e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.395239563788392e-11
+                  }
+                ]
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.196944875,
+                  0.18920225,
+                  0.1898305,
+                  0.187427833,
+                  0.186861916,
+                  0.187674625,
+                  0.187793667
+                ],
+                "median_solve_seconds": 0.187793667,
+                "std_solve_seconds": 0.0032301596704533194,
+                "median_total_seconds": 0.187793667,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.352123256919141e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  }
+                ]
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.708e-06,
+                "repeat_times_seconds": [
+                  0.006787583,
+                  0.006749083,
+                  0.006792208,
+                  0.006788917,
+                  0.006789083,
+                  0.006773833,
+                  0.006765625
+                ],
+                "median_solve_seconds": 0.006787583,
+                "std_solve_seconds": 1.4843933766810808e-05,
+                "median_total_seconds": 0.006789290999999999,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300846043715769e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300846043715769e-11
+                  }
+                ]
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 0.0,
+            "line_setup_seconds": 1.708e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "jacobi_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            },
+            "line_pcg": {
+              "solve": 1.0,
+              "total": 1.0
+            }
+          }
+        },
+        {
+          "label": "openmp_1t",
+          "implementation": "openmp_cpp",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/external_review_benchmark_cases/n256_eps1e-04_openmp_1t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.191641458,
+                  0.192314667,
+                  0.192169083,
+                  0.191880625,
+                  0.191862709,
+                  0.191576792,
+                  0.19176675
+                ],
+                "median_solve_seconds": 0.191862709,
+                "std_solve_seconds": 0.00024902069790329556,
+                "median_total_seconds": 0.191862709,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.392198228468282e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392198228468282e-11
+                  }
+                ]
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.193400041,
+                  0.193094291,
+                  0.19577775,
+                  0.204986583,
+                  0.194509125,
+                  0.193508083,
+                  0.195697375
+                ],
+                "median_solve_seconds": 0.194509125,
+                "std_solve_seconds": 0.0038616121421344383,
+                "median_total_seconds": 0.194509167,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.352123256919141e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.352123256919141e-11
+                  }
+                ]
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.958e-06,
+                "repeat_times_seconds": [
+                  0.006907875,
+                  0.006976791,
+                  0.006941375,
+                  0.00696725,
+                  0.006939833,
+                  0.0069665,
+                  0.006900917
+                ],
+                "median_solve_seconds": 0.006941375,
+                "std_solve_seconds": 2.751500658527552e-05,
+                "median_total_seconds": 0.0069433329999999994,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300833996836926e-11,
+                "stopping_threshold_l2": 8.068270299437597e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300833996836926e-11
+                  }
+                ]
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.958e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 0.968188836528937,
+              "total": 0.968188836528937
+            },
+            "jacobi_pcg": {
+              "solve": 0.9654748434038762,
+              "total": 0.9654746349307022
+            },
+            "line_pcg": {
+              "solve": 0.9778441591183303,
+              "total": 0.9778144012392895
+            }
+          }
+        },
+        {
+          "label": "openmp_4t",
+          "implementation": "openmp_cpp",
+          "threads": 4,
+          "environment": {
+            "OMP_NUM_THREADS": "4",
+            "OMP_PROC_BIND": "close",
+            "OMP_PLACES": "cores"
+          },
+          "result_file": "results/external_review_benchmark_cases/n256_eps1e-04_openmp_4t.txt",
+          "benchmark": {
+            "solvers": {
+              "cg": {
+                "preconditioner_setup_seconds": 0.0,
+                "repeat_times_seconds": [
+                  0.113547833,
+                  0.141871834,
+                  0.114162833,
+                  0.113641791,
+                  0.113846666,
+                  0.12908425,
+                  0.113451791
+                ],
+                "median_solve_seconds": 0.113846666,
+                "std_solve_seconds": 0.010404332997851857,
+                "median_total_seconds": 0.113846666,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.392683617353546e-11,
+                "stopping_threshold_l2": 8.068270299437643e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392712592080577e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.39258735070381e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392509319551986e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392720787828781e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392716190738681e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392716810748059e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.392716569381626e-11
+                  }
+                ]
+              },
+              "jacobi_pcg": {
+                "preconditioner_setup_seconds": 4.2e-08,
+                "repeat_times_seconds": [
+                  0.25320575,
+                  0.11474575,
+                  0.130292792,
+                  0.116014375,
+                  0.114938041,
+                  0.116220459,
+                  0.238904
+                ],
+                "median_solve_seconds": 0.116220459,
+                "std_solve_seconds": 0.057994738436717895,
+                "median_total_seconds": 0.116220501,
+                "iterations": 651,
+                "converged": 1,
+                "true_relative_residual": 9.350937455116714e-11,
+                "stopping_threshold_l2": 8.068270299437643e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.35070395035733e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.350709855031459e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.350739354979717e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.350695203848446e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.350680154250373e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.350708914697551e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 651,
+                    "true_relative_residual": 9.350676554253345e-11
+                  }
+                ]
+              },
+              "line_pcg": {
+                "preconditioner_setup_seconds": 1.958e-06,
+                "repeat_times_seconds": [
+                  0.00321525,
+                  0.003199416,
+                  0.003214458,
+                  0.005249625,
+                  0.003203209,
+                  0.003540292,
+                  0.00345875
+                ],
+                "median_solve_seconds": 0.00321525,
+                "std_solve_seconds": 0.0006925462422301798,
+                "median_total_seconds": 0.0032172079999999996,
+                "iterations": 11,
+                "converged": 1,
+                "true_relative_residual": 1.4300837782789414e-11,
+                "stopping_threshold_l2": 8.068270299437643e-06,
+                "timed_solve_results": [
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  },
+                  {
+                    "converged": true,
+                    "iterations": 11,
+                    "true_relative_residual": 1.4300837782789414e-11
+                  }
+                ]
+              }
+            },
+            "n": 256,
+            "epsilon": 0.0001,
+            "representation": "matrix_free_five_point_stencil",
+            "dof_order": "row_major_k=row*n+column",
+            "warmup": 1,
+            "repeats": 7,
+            "operator_setup_seconds": 0.0,
+            "jacobi_setup_seconds": 4.2e-08,
+            "line_setup_seconds": 1.958e-06,
+            "timing_scope": "solve excludes input/output; total is preconditioner setup plus median solve"
+          },
+          "speedup_vs_serial": {
+            "cg": {
+              "solve": 1.6316624766156964,
+              "total": 1.6316624766156964
+            },
+            "jacobi_pcg": {
+              "solve": 1.6158400045554802,
+              "total": 1.6158394206199471
+            },
+            "line_pcg": {
+              "solve": 2.1110591711375477,
+              "total": 2.110305270905705
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

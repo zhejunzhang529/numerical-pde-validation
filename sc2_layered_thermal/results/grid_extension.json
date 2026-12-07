@@ -1,0 +1,768 @@
+{
+  "status": "sc2_grid_extension_complete",
+  "purpose": "SC2 grid-convergence extension; six rows reused and four rows newly solved",
+  "model": "same continuous two-layer problem as validation.json",
+  "q_down_convention": "signed q_down=k*dT/dz, positive downward",
+  "config": {
+    "length_x": 1.0,
+    "height_bottom": 0.5,
+    "height_top": 0.5,
+    "conductivity_bottom": 1.0,
+    "conductivity_top": 4.0,
+    "bottom_temperature": 0.0,
+    "top_mean_temperature": 1.0,
+    "top_cosine_amplitude": 0.25,
+    "top_cosine_mode": 1,
+    "grids": [
+      [
+        128,
+        64
+      ],
+      [
+        256,
+        128
+      ]
+    ],
+    "interface_average_methods": [
+      "harmonic",
+      "arithmetic"
+    ],
+    "material_note": "illustrative conductivity ratio and temperatures; not a real-material experiment",
+    "protocol_note": "Extension only; uses the existing solve_fv implementation and does not overwrite validation.json."
+  },
+  "source_commit_at_run": "c6b61c36697ee205b71aacca3d058aade83aeebd",
+  "source_hashes": {
+    "run_validation.py": "a830836e72e181454d2066a2c3158022ad4baf3facb79ceee78faee59c5a91a7",
+    "grid_extension.json": "2ec319261c182b7288664cd59daae579afebe53d2e5009670574496c56ce0da7",
+    "original_config.json": "748628efe12a4609e65ad181a66f549b05d280a10b30fb0f2561d521fb29064c",
+    "original_validation.json": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c"
+  },
+  "environment": {
+    "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "platform": "macOS-14.4-arm64-arm-64bit",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "timing_note": "New-case total wall time includes assembly, direct solve, diagnostics and true residual; JSON writing is excluded. Reused rows have no timing record.",
+  "peak_memory_note": "Peak memory was not measured; matrix_nnz is structural metadata, not a peak-memory measurement.",
+  "reused_rows": [
+    {
+      "method": "harmonic",
+      "nx": 16,
+      "nz_each": 8,
+      "dx": 0.0625,
+      "dz_bottom": 0.0625,
+      "dz_top": 0.0625,
+      "temperature_l2_cell_center": 0.00024472934171582616,
+      "temperature_linf_cell_center": 0.0010036269116064922,
+      "bottom_mean_downward_heat_flux": 1.600000000000005,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 3.0531133177191805e-15,
+      "interface_downward_heat_flux_l2_relative_error": 0.00010885765887299161,
+      "global_heat_balance_relative_error": 1.443289932012699e-14,
+      "linear_system_relative_residual": 5.56448382880867e-16,
+      "interface_temperature_jump_max": 0.0731041471887881,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[harmonic,n=16]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "harmonic",
+      "nx": 32,
+      "nz_each": 16,
+      "dx": 0.03125,
+      "dz_bottom": 0.03125,
+      "dz_top": 0.03125,
+      "temperature_l2_cell_center": 6.214593216458316e-05,
+      "temperature_linf_cell_center": 0.0002761323952071848,
+      "bottom_mean_downward_heat_flux": 1.5999999999999988,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 8.326672684688674e-16,
+      "interface_downward_heat_flux_l2_relative_error": 2.7535926873921435e-05,
+      "global_heat_balance_relative_error": 2.1649348980190568e-14,
+      "linear_system_relative_residual": 9.245406847133969e-16,
+      "interface_temperature_jump_max": 0.036574926234067995,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[harmonic,n=32]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "harmonic",
+      "nx": 64,
+      "nz_each": 32,
+      "dx": 0.015625,
+      "dz_bottom": 0.015625,
+      "dz_top": 0.015625,
+      "temperature_l2_cell_center": 1.5597410458893775e-05,
+      "temperature_linf_cell_center": 7.21780171297759e-05,
+      "bottom_mean_downward_heat_flux": 1.5999999999999976,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 1.5265566588595902e-15,
+      "interface_downward_heat_flux_l2_relative_error": 6.904275772973567e-06,
+      "global_heat_balance_relative_error": 2.622901895676936e-14,
+      "linear_system_relative_residual": 1.2923016493177746e-15,
+      "interface_temperature_jump_max": 0.01829033025487592,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[harmonic,n=64]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "arithmetic",
+      "nx": 16,
+      "nz_each": 8,
+      "dx": 0.0625,
+      "dz_bottom": 0.0625,
+      "dz_top": 0.0625,
+      "temperature_l2_cell_center": 0.007783958350267621,
+      "temperature_linf_cell_center": 0.020105916889528785,
+      "bottom_mean_downward_heat_flux": 1.6368286445012774,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.023017902813298324,
+      "interface_downward_heat_flux_l2_relative_error": 0.02332257520465541,
+      "global_heat_balance_relative_error": 8.817599428390118e-15,
+      "linear_system_relative_residual": 6.3558893129220005e-16,
+      "interface_temperature_jump_max": 0.04797782419556185,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[arithmetic,n=16]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "arithmetic",
+      "nx": 32,
+      "nz_each": 16,
+      "dx": 0.03125,
+      "dz_bottom": 0.03125,
+      "dz_top": 0.03125,
+      "temperature_l2_cell_center": 0.0038510970812190427,
+      "temperature_linf_cell_center": 0.010296852903347031,
+      "bottom_mean_downward_heat_flux": 1.6182048040455088,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.011378002528442954,
+      "interface_downward_heat_flux_l2_relative_error": 0.011532271408674206,
+      "global_heat_balance_relative_error": 2.5796725866555955e-14,
+      "linear_system_relative_residual": 1.0379521193103163e-15,
+      "interface_temperature_jump_max": 0.02370237193773872,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[arithmetic,n=32]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "arithmetic",
+      "nx": 64,
+      "nz_each": 32,
+      "dx": 0.015625,
+      "dz_bottom": 0.015625,
+      "dz_top": 0.015625,
+      "temperature_l2_cell_center": 0.0019149339477052163,
+      "temperature_linf_cell_center": 0.005208472553450472,
+      "bottom_mean_downward_heat_flux": 1.6090509113764815,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.005656819610300873,
+      "interface_downward_heat_flux_l2_relative_error": 0.005734211528758599,
+      "global_heat_balance_relative_error": 4.705706310725899e-14,
+      "linear_system_relative_residual": 1.3228024443876095e-15,
+      "interface_temperature_jump_max": 0.011778967178723398,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[arithmetic,n=64]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    }
+  ],
+  "new_rows": [
+    {
+      "nx": 128,
+      "nz_each": 64,
+      "dx": 0.0078125,
+      "dz_bottom": 0.0078125,
+      "dz_top": 0.0078125,
+      "method": "harmonic",
+      "temperature_l2_cell_center": 3.903171682510171e-06,
+      "temperature_linf_cell_center": 1.84356028540833e-05,
+      "bottom_mean_downward_heat_flux": 1.6000000000000698,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 4.3576253716537394e-14,
+      "interface_downward_heat_flux_l2_relative_error": 1.727340456151326e-06,
+      "global_heat_balance_relative_error": 4.2355008389447874e-13,
+      "linear_system_relative_residual": 1.9358786944946703e-15,
+      "interface_temperature_jump_max": 0.009145523852849835,
+      "case_status": "complete",
+      "unknowns": 16384,
+      "matrix_shape": [
+        16384,
+        16384
+      ],
+      "matrix_nnz": 81408,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.1901066666468978,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    },
+    {
+      "nx": 256,
+      "nz_each": 128,
+      "dx": 0.00390625,
+      "dz_bottom": 0.00390625,
+      "dz_top": 0.00390625,
+      "method": "harmonic",
+      "temperature_l2_cell_center": 9.760317867692012e-07,
+      "temperature_linf_cell_center": 4.657614403158483e-06,
+      "bottom_mean_downward_heat_flux": 1.6000000000005636,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 3.522182545623309e-13,
+      "interface_downward_heat_flux_l2_relative_error": 4.3191463136521834e-07,
+      "global_heat_balance_relative_error": 2.4874546866717868e-12,
+      "linear_system_relative_residual": 2.6916305089671955e-15,
+      "interface_temperature_jump_max": 0.004572806777539129,
+      "case_status": "complete",
+      "unknowns": 65536,
+      "matrix_shape": [
+        65536,
+        65536
+      ],
+      "matrix_nnz": 326656,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.7389808753505349,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    },
+    {
+      "nx": 128,
+      "nz_each": 64,
+      "dx": 0.0078125,
+      "dz_bottom": 0.0078125,
+      "dz_top": 0.0078125,
+      "method": "arithmetic",
+      "temperature_l2_cell_center": 0.0009547675317382274,
+      "temperature_linf_cell_center": 0.0026191303015362655,
+      "bottom_mean_downward_heat_flux": 1.6045126919461439,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.002820432466339867,
+      "interface_downward_heat_flux_l2_relative_error": 0.002859164001115154,
+      "global_heat_balance_relative_error": 3.4776795158896324e-13,
+      "linear_system_relative_residual": 1.9181632689782155e-15,
+      "interface_temperature_jump_max": 0.005871366457789073,
+      "case_status": "complete",
+      "unknowns": 16384,
+      "matrix_shape": [
+        16384,
+        16384
+      ],
+      "matrix_nnz": 81408,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.1808974165469408,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    },
+    {
+      "nx": 256,
+      "nz_each": 128,
+      "dx": 0.00390625,
+      "dz_bottom": 0.00390625,
+      "dz_top": 0.00390625,
+      "method": "arithmetic",
+      "temperature_l2_cell_center": 0.00047670334940690687,
+      "temperature_linf_cell_center": 0.0013132738592800397,
+      "bottom_mean_downward_heat_flux": 1.602253168518756,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.001408230324222437,
+      "interface_downward_heat_flux_l2_relative_error": 0.0014276013671447637,
+      "global_heat_balance_relative_error": 2.4138338463450643e-12,
+      "linear_system_relative_residual": 2.7062317151796748e-15,
+      "interface_temperature_jump_max": 0.0029311468153468967,
+      "case_status": "complete",
+      "unknowns": 65536,
+      "matrix_shape": [
+        65536,
+        65536
+      ],
+      "matrix_nnz": 326656,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.7605489576235414,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    }
+  ],
+  "all_rows": [
+    {
+      "method": "arithmetic",
+      "nx": 16,
+      "nz_each": 8,
+      "dx": 0.0625,
+      "dz_bottom": 0.0625,
+      "dz_top": 0.0625,
+      "temperature_l2_cell_center": 0.007783958350267621,
+      "temperature_linf_cell_center": 0.020105916889528785,
+      "bottom_mean_downward_heat_flux": 1.6368286445012774,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.023017902813298324,
+      "interface_downward_heat_flux_l2_relative_error": 0.02332257520465541,
+      "global_heat_balance_relative_error": 8.817599428390118e-15,
+      "linear_system_relative_residual": 6.3558893129220005e-16,
+      "interface_temperature_jump_max": 0.04797782419556185,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[arithmetic,n=16]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "arithmetic",
+      "nx": 32,
+      "nz_each": 16,
+      "dx": 0.03125,
+      "dz_bottom": 0.03125,
+      "dz_top": 0.03125,
+      "temperature_l2_cell_center": 0.0038510970812190427,
+      "temperature_linf_cell_center": 0.010296852903347031,
+      "bottom_mean_downward_heat_flux": 1.6182048040455088,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.011378002528442954,
+      "interface_downward_heat_flux_l2_relative_error": 0.011532271408674206,
+      "global_heat_balance_relative_error": 2.5796725866555955e-14,
+      "linear_system_relative_residual": 1.0379521193103163e-15,
+      "interface_temperature_jump_max": 0.02370237193773872,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[arithmetic,n=32]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "arithmetic",
+      "nx": 64,
+      "nz_each": 32,
+      "dx": 0.015625,
+      "dz_bottom": 0.015625,
+      "dz_top": 0.015625,
+      "temperature_l2_cell_center": 0.0019149339477052163,
+      "temperature_linf_cell_center": 0.005208472553450472,
+      "bottom_mean_downward_heat_flux": 1.6090509113764815,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.005656819610300873,
+      "interface_downward_heat_flux_l2_relative_error": 0.005734211528758599,
+      "global_heat_balance_relative_error": 4.705706310725899e-14,
+      "linear_system_relative_residual": 1.3228024443876095e-15,
+      "interface_temperature_jump_max": 0.011778967178723398,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[arithmetic,n=64]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "nx": 128,
+      "nz_each": 64,
+      "dx": 0.0078125,
+      "dz_bottom": 0.0078125,
+      "dz_top": 0.0078125,
+      "method": "arithmetic",
+      "temperature_l2_cell_center": 0.0009547675317382274,
+      "temperature_linf_cell_center": 0.0026191303015362655,
+      "bottom_mean_downward_heat_flux": 1.6045126919461439,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.002820432466339867,
+      "interface_downward_heat_flux_l2_relative_error": 0.002859164001115154,
+      "global_heat_balance_relative_error": 3.4776795158896324e-13,
+      "linear_system_relative_residual": 1.9181632689782155e-15,
+      "interface_temperature_jump_max": 0.005871366457789073,
+      "case_status": "complete",
+      "unknowns": 16384,
+      "matrix_shape": [
+        16384,
+        16384
+      ],
+      "matrix_nnz": 81408,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.1808974165469408,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    },
+    {
+      "nx": 256,
+      "nz_each": 128,
+      "dx": 0.00390625,
+      "dz_bottom": 0.00390625,
+      "dz_top": 0.00390625,
+      "method": "arithmetic",
+      "temperature_l2_cell_center": 0.00047670334940690687,
+      "temperature_linf_cell_center": 0.0013132738592800397,
+      "bottom_mean_downward_heat_flux": 1.602253168518756,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 0.001408230324222437,
+      "interface_downward_heat_flux_l2_relative_error": 0.0014276013671447637,
+      "global_heat_balance_relative_error": 2.4138338463450643e-12,
+      "linear_system_relative_residual": 2.7062317151796748e-15,
+      "interface_temperature_jump_max": 0.0029311468153468967,
+      "case_status": "complete",
+      "unknowns": 65536,
+      "matrix_shape": [
+        65536,
+        65536
+      ],
+      "matrix_nnz": 326656,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.7605489576235414,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    },
+    {
+      "method": "harmonic",
+      "nx": 16,
+      "nz_each": 8,
+      "dx": 0.0625,
+      "dz_bottom": 0.0625,
+      "dz_top": 0.0625,
+      "temperature_l2_cell_center": 0.00024472934171582616,
+      "temperature_linf_cell_center": 0.0010036269116064922,
+      "bottom_mean_downward_heat_flux": 1.600000000000005,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 3.0531133177191805e-15,
+      "interface_downward_heat_flux_l2_relative_error": 0.00010885765887299161,
+      "global_heat_balance_relative_error": 1.443289932012699e-14,
+      "linear_system_relative_residual": 5.56448382880867e-16,
+      "interface_temperature_jump_max": 0.0731041471887881,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[harmonic,n=16]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "harmonic",
+      "nx": 32,
+      "nz_each": 16,
+      "dx": 0.03125,
+      "dz_bottom": 0.03125,
+      "dz_top": 0.03125,
+      "temperature_l2_cell_center": 6.214593216458316e-05,
+      "temperature_linf_cell_center": 0.0002761323952071848,
+      "bottom_mean_downward_heat_flux": 1.5999999999999988,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 8.326672684688674e-16,
+      "interface_downward_heat_flux_l2_relative_error": 2.7535926873921435e-05,
+      "global_heat_balance_relative_error": 2.1649348980190568e-14,
+      "linear_system_relative_residual": 9.245406847133969e-16,
+      "interface_temperature_jump_max": 0.036574926234067995,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[harmonic,n=32]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "method": "harmonic",
+      "nx": 64,
+      "nz_each": 32,
+      "dx": 0.015625,
+      "dz_bottom": 0.015625,
+      "dz_top": 0.015625,
+      "temperature_l2_cell_center": 1.5597410458893775e-05,
+      "temperature_linf_cell_center": 7.21780171297759e-05,
+      "bottom_mean_downward_heat_flux": 1.5999999999999976,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 1.5265566588595902e-15,
+      "interface_downward_heat_flux_l2_relative_error": 6.904275772973567e-06,
+      "global_heat_balance_relative_error": 2.622901895676936e-14,
+      "linear_system_relative_residual": 1.2923016493177746e-15,
+      "interface_temperature_jump_max": 0.01829033025487592,
+      "case_status": "reused",
+      "source_record_id": "validation.json:grid_results[harmonic,n=64]",
+      "source_validation_sha256": "3f417a516769c5d5f68de3fb588f9a86f24ac9a247bc232e63a53c42ca6cb56c",
+      "timing_status": "not available in source record",
+      "total_case_wall_clock_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "nx": 128,
+      "nz_each": 64,
+      "dx": 0.0078125,
+      "dz_bottom": 0.0078125,
+      "dz_top": 0.0078125,
+      "method": "harmonic",
+      "temperature_l2_cell_center": 3.903171682510171e-06,
+      "temperature_linf_cell_center": 1.84356028540833e-05,
+      "bottom_mean_downward_heat_flux": 1.6000000000000698,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 4.3576253716537394e-14,
+      "interface_downward_heat_flux_l2_relative_error": 1.727340456151326e-06,
+      "global_heat_balance_relative_error": 4.2355008389447874e-13,
+      "linear_system_relative_residual": 1.9358786944946703e-15,
+      "interface_temperature_jump_max": 0.009145523852849835,
+      "case_status": "complete",
+      "unknowns": 16384,
+      "matrix_shape": [
+        16384,
+        16384
+      ],
+      "matrix_nnz": 81408,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.1901066666468978,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    },
+    {
+      "nx": 256,
+      "nz_each": 128,
+      "dx": 0.00390625,
+      "dz_bottom": 0.00390625,
+      "dz_top": 0.00390625,
+      "method": "harmonic",
+      "temperature_l2_cell_center": 9.760317867692012e-07,
+      "temperature_linf_cell_center": 4.657614403158483e-06,
+      "bottom_mean_downward_heat_flux": 1.6000000000005636,
+      "exact_cross_section_mean_downward_heat_flux": 1.6,
+      "bottom_mean_downward_heat_flux_relative_error": 3.522182545623309e-13,
+      "interface_downward_heat_flux_l2_relative_error": 4.3191463136521834e-07,
+      "global_heat_balance_relative_error": 2.4874546866717868e-12,
+      "linear_system_relative_residual": 2.6916305089671955e-15,
+      "interface_temperature_jump_max": 0.004572806777539129,
+      "case_status": "complete",
+      "unknowns": 65536,
+      "matrix_shape": [
+        65536,
+        65536
+      ],
+      "matrix_nnz": 326656,
+      "solver": "scipy.sparse.linalg.spsolve",
+      "dtype": "numpy.float64 / scipy sparse float64",
+      "total_case_wall_clock_seconds": 0.7389808753505349,
+      "timing_boundary": "solve_fv: assembly, spsolve, diagnostics and true residual; excludes JSON serialization",
+      "peak_memory_bytes": null,
+      "peak_memory_status": "not measured",
+      "warnings": []
+    }
+  ],
+  "observed_orders": [
+    {
+      "method": "harmonic",
+      "from_nx": 16,
+      "to_nx": 32,
+      "h_coarse": 0.0625,
+      "h_fine": 0.03125,
+      "temperature_l2_cell_center_order": {
+        "value": 1.9774552168966166,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 1.8617910047350652,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.9830558381565484,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": null,
+        "status": "not reported: error is at or near roundoff cutoff"
+      }
+    },
+    {
+      "method": "harmonic",
+      "from_nx": 32,
+      "to_nx": 64,
+      "h_coarse": 0.03125,
+      "h_fine": 0.015625,
+      "temperature_l2_cell_center_order": {
+        "value": 1.994353433781254,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 1.9357287362058615,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.9957531757821019,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": null,
+        "status": "not reported: error is at or near roundoff cutoff"
+      }
+    },
+    {
+      "method": "harmonic",
+      "from_nx": 64,
+      "to_nx": 128,
+      "h_coarse": 0.015625,
+      "h_fine": 0.0078125,
+      "temperature_l2_cell_center_order": {
+        "value": 1.998587700496188,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 1.9690649160432538,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.9989376264222147,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": null,
+        "status": "not reported: error is at or near roundoff cutoff"
+      }
+    },
+    {
+      "method": "harmonic",
+      "from_nx": 128,
+      "to_nx": 256,
+      "h_coarse": 0.0078125,
+      "h_fine": 0.00390625,
+      "temperature_l2_cell_center_order": {
+        "value": 1.9996468832488685,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 1.984831483035287,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.9997343692317817,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": null,
+        "status": "not reported: error is at or near roundoff cutoff"
+      }
+    },
+    {
+      "method": "arithmetic",
+      "from_nx": 16,
+      "to_nx": 32,
+      "h_coarse": 0.0625,
+      "h_fine": 0.03125,
+      "temperature_l2_cell_center_order": {
+        "value": 1.0152344986063164,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 0.9654166646618476,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.0160503993806487,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": 1.0165090871656428,
+        "status": "computed from saved errors and h=1/n"
+      }
+    },
+    {
+      "method": "arithmetic",
+      "from_nx": 32,
+      "to_nx": 64,
+      "h_coarse": 0.03125,
+      "h_fine": 0.015625,
+      "temperature_l2_cell_center_order": {
+        "value": 1.0079748623170788,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 0.983271212000261,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.008009665649248,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": 1.0081842358598088,
+        "status": "computed from saved errors and h=1/n"
+      }
+    },
+    {
+      "method": "arithmetic",
+      "from_nx": 64,
+      "to_nx": 128,
+      "h_coarse": 0.015625,
+      "h_fine": 0.0078125,
+      "temperature_l2_cell_center_order": {
+        "value": 1.0040732183497167,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 0.9917725115985343,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.0040017499323237,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": 1.0040747729319415,
+        "status": "computed from saved errors and h=1/n"
+      }
+    },
+    {
+      "method": "arithmetic",
+      "from_nx": 128,
+      "to_nx": 256,
+      "h_coarse": 0.0078125,
+      "h_fine": 0.00390625,
+      "temperature_l2_cell_center_order": {
+        "value": 1.0020577442174128,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "temperature_linf_cell_center_order": {
+        "value": 0.9959200401368817,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "interface_downward_heat_flux_l2_relative_error_order": {
+        "value": 1.002000186962093,
+        "status": "computed from saved errors and h=1/n"
+      },
+      "bottom_mean_downward_heat_flux_relative_error_order": {
+        "value": 1.0020330784394982,
+        "status": "computed from saved errors and h=1/n"
+      }
+    }
+  ],
+  "generated_at_utc": "2026-12-07T15:15:02.290065+00:00"
+}

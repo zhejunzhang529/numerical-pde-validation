@@ -18,7 +18,9 @@ MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/cambridge_mpl \
 The first plotting command redraws figures from the original saved
 `validation.json`; the second redraws the five-grid extension from
 `results/grid_extension.json`. Neither command runs a solver. The independent
-fine-grid runner is only for intentionally repeating the four fine-grid cases:
+fine-grid runner is only for intentionally repeating the four fine-grid cases.
+It records the Git revision with `git rev-parse HEAD`, so run it from a Git
+clone; a ZIP extraction is for audit, redraw and report reading:
 
 ```bash
 python3 sc2_layered_thermal/src/run_grid_extension.py

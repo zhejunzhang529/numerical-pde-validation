@@ -24,4 +24,5 @@ The source result, source code, configuration, Git commit, numerical-library ver
 
 ## Reproduction
 
-From `validation_round1/sc_pde`: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 src/run_sc1_epsilon_sweep.py`.
+From a Git clone of this repository, with the runner's paths interpreted
+relative to `src/`: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 src/run_sc1_epsilon_sweep.py --output ../results/repro_runs/sc1_epsilon_sweep.json`.

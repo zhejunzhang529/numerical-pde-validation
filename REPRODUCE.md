@@ -94,6 +94,16 @@ copy during package verification. The formal benchmark below was not run.
 
 ## Intentional experiment reruns
 
+Solver reruns must start from a Git clone because the SC1 and SC2 runners
+record the launch revision with `git rev-parse HEAD`. A plain ZIP extraction is
+intended for saved-result audits, figure redraws and report reading only; do
+not bypass this provenance check by inventing a commit.
+
+```bash
+git clone https://github.com/zhejunzhang529/numerical-pde-validation.git
+cd numerical-pde-validation
+```
+
 The SC1 epsilon driver runs its configured sweep only when explicitly invoked.
 It also writes a companion note at `reports/sc1_epsilon_sweep_note.md`, so run
 it in a temporary copy if preserving this candidate is important:
@@ -102,15 +112,15 @@ it in a temporary copy if preserving this candidate is important:
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 VECLIB_MAXIMUM_THREADS=1 \
 python3 src/run_sc1_epsilon_sweep.py \
-  --output results/repro_runs/sc1_epsilon_sweep.json
+  --output ../results/repro_runs/sc1_epsilon_sweep.json
 ```
 
 The original prototype can likewise be redirected to an independent result:
 
 ```bash
 python3 src/prototype.py \
-  --config configs/prototype.json \
-  --output results/repro_runs/prototype_results.json
+  --config ../configs/prototype.json \
+  --output ../results/repro_runs/prototype_results.json
 ```
 
 The SC2 extension driver runs four fine-grid cases using the existing

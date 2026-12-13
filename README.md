@@ -1,74 +1,73 @@
-# Anisotropic diffusion solvers and layered-interface conduction
+# Numerical PDE studies: anisotropic diffusion and layered conduction
 
-This repository contains two independent numerical studies.
+This repository contains two complementary numerical studies implemented with
+Python, C++ and OpenMP.
 
 ## Research questions
 
-1. **Spectral structure and OpenMP scaling of line-PCG.** A line
-   preconditioner is compared with CG and Jacobi-PCG for a constant-coefficient
-   anisotropic diffusion operator. The study separates algorithmic convergence
-   from same-solver OpenMP timing.
-2. **Finite-volume heat conduction across a layered interface.** Harmonic and
-   arithmetic interface conductivities are compared in a two-layer steady
-   conduction problem with an analytic reference solution.
+- **Preconditioning and OpenMP scaling for anisotropic diffusion.** How does a
+  line preconditioner exploit directional coupling, and how do representation
+  and thread count affect the measured solve cost?
+- **Layered finite-volume heat conduction.** When does a conservative face
+  flux also provide an accurate temperature and interface-flux approximation?
 
 ## Reports
 
-- [SC1 report PDF](reports/pdf/SC1_line_pcg_stage_report.pdf) and
-  [Markdown source](reports/SC1_line_pcg_stage_report.md)
-- [SC2 report PDF](reports/pdf/SC2_layered_thermal_stage_report.pdf) and
-  [Markdown source](sc2_layered_thermal/reports/SC2_layered_thermal_stage_report.md)
-- [SC1 Chinese explanation](reports/SC_stage_report_zh.md)
-- [SC2 Chinese explanation](sc2_layered_thermal/reports/SC2_layered_thermal_stage_report_zh.md)
+- [SC1 report (PDF)](reports/pdf/SC1_line_pcg_stage_report.pdf) ·
+  [Markdown](reports/SC1_line_pcg_stage_report.md)
+- [SC2 report (PDF)](reports/pdf/SC2_layered_thermal_stage_report.pdf) ·
+  [Markdown](sc2_layered_thermal/reports/SC2_layered_thermal_stage_report.md)
+- [Chinese project notes](reports/SC_stage_report_zh.md)
 
-Public repository: [github.com/zhejunzhang529/numerical-pde-validation](https://github.com/zhejunzhang529/numerical-pde-validation)
+## Main evidence
 
-## Main saved results
+SC1 combines a seven-point Python anisotropy diagnostic with saved C++/OpenMP
+measurements over four grids, five anisotropy values and three solvers. The
+algorithm scan, representation comparison, OpenMP scaling, profiling and
+cumulative optimisation records are retained under
+`results/sc1_hpc_formal_v2/` and `results/sc1_hpc_formal_v2_analysis/`.
+The n=1024 entries are explicitly marked as pilot or extension records in
+their provenance and audit files. The Python diagnostic and C++ timings use
+different implementations and are not one performance curve.
 
-SC1 contains a seven-point ($n=128$) anisotropy diagnostic and a separate
-formal ($n=256$) C++/OpenMP timing experiment. The line preconditioner uses
-the actual block ($M = I \otimes (T + 2\varepsilon h^{-2}I)$). The Python
-diagnostic and C++ timing use different representations and are not one
-performance curve.
+SC2 contains five aligned grids, `n=16,32,64,128,256`, for harmonic and
+arithmetic interface averaging. The reported orders apply to the stated
+temperature and local interface-flux errors in the aligned model; the
+near-roundoff mean-flux result is not assigned a convergence order.
 
-SC2 contains five aligned grids, (n=16,32,64,128,256). For the reported
-temperature and local interface-flux errors, harmonic averaging is about
-second order and arithmetic averaging about first order over the finest
-intervals. The harmonic mean-flux error is near roundoff in this aligned,
-uniform-mode configuration and is not assigned an order.
+## Quick start
 
-## Quick Start
-
-Run from this repository root. The following commands first make a temporary
-copy, so derived figures and CSV files cannot overwrite the distributed
-saved-result package:
+From a checkout, use a temporary copy for commands that write derived files:
 
 ```bash
 SC_REPRO_ROOT=$(mktemp -d /tmp/sc_saved_results.XXXXXX)
 cp -R . "$SC_REPRO_ROOT/repository"
 cd "$SC_REPRO_ROOT/repository"
+
 python3 tools/audit_saved_results.py
 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/sc_plot_sc1 python3 src/plot_sc1_epsilon_sweep.py
-MPLBACKEND=Agg MPLCONFIGDIR=/tmp/sc_plot_sc2 python3 sc2_layered_thermal/src/plot_grid_extension.py
+MPLBACKEND=Agg MPLCONFIGDIR=/tmp/sc_plot_sc2 \
+  python3 sc2_layered_thermal/src/plot_grid_extension.py
 ```
 
-The audit reads the included JSON records. The plotting commands regenerate
-derived SVG, PDF, PNG and CSV files only in the temporary copy. PDF
-compilation and intentional solver reruns are documented in
-[REPRODUCE.md](REPRODUCE.md).
+The audit and plots read saved records; they do not solve a PDE. Install the
+Python dependencies in a virtual environment before running them. The full
+command map, output isolation rules, C++ correctness check and optional
+experiment reruns are in [REPRODUCE.md](REPRODUCE.md).
 
-## Reproducibility limits
+## Data and reproducibility limits
 
-The public candidate contains source code, configurations, saved scalar
-results and figures, but no compiled binaries, virtual environment, raw RHS
-archives or large external datasets. The saved-result analyses are directly
-reproducible. Re-running the C++/OpenMP timing requires a local compiler and
-OpenMP runtime; re-running the Python diagnostics requires the listed Python
-dependencies. Exact historical generation provenance is stored in the result
-metadata where available; a historical `pending_commit` field is not replaced
-by the current commit.
+All numerical inputs are manufactured or analytic and are generated by the
+included code; no external scientific dataset is required. Large RHS/case
+vectors, compiled binaries and environments are not distributed. Saved scalar
+records, provenance, audit files and derived figures are included. Re-running
+the formal C++/OpenMP measurements requires a local C++17 compiler and an
+OpenMP runtime, and is not part of the saved-result Quick Start. The studies
+are limited to the stated constant-coefficient model, layered model and
+Apple-arm64 timing platform; they do not establish MPI scaling or universal
+performance claims.
 
-The studies cover one constant-coefficient model, one Apple arm64 machine for
-the timing evidence, and prescribed manufactured or analytic test data. They
-do not establish MPI scaling, application-specific performance, or a general
-claim for all anisotropy or layered-material problems.
+## Citation and licence
+
+The numerical methods are documented in the report references. No third-party
+licence is asserted for this research package.

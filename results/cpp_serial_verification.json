@@ -1,0 +1,54 @@
+{
+  "status": "serial_correctness_validation",
+  "case": "<historical-research-repository>/results/cpp_serial_case.txt",
+  "result": "<historical-research-repository>/results/cpp_serial_result.txt",
+  "rhs": "wide_discrete_rhs_seed_20261027",
+  "n": 32,
+  "epsilon": 0.01,
+  "checks": {
+    "matrix_action_max_abs": 1.8189894035458565e-12,
+    "matrix_action_relative_max_abs": 9.187733942817801e-17,
+    "jacobi_inverse_action_max_abs": 4.336808689942018e-19,
+    "jacobi_inverse_action_relative_max_abs": 4.336808689942018e-19,
+    "line_inverse_action_max_abs": 4.163336342344337e-17,
+    "line_inverse_action_relative_max_abs": 4.163336342344337e-17,
+    "representation_is_explicitly_matrix_free": true,
+    "dof_order_is_row_major": true,
+    "solver_checks": {
+      "cg": {
+        "solution_max_abs_vs_known_u": 2.080165872886397e-09,
+        "solution_max_abs_vs_python_scipy": 4.353850613370014e-12,
+        "python_scipy_info": 0,
+        "true_relative_residual_recomputed_python": 8.886015234120235e-11,
+        "true_relative_residual_reported_cpp": 8.886013846842563e-11,
+        "true_residual_abs_difference": 1.3872776721814216e-17,
+        "iterations": 169,
+        "converged": true
+      },
+      "jacobi_pcg": {
+        "solution_max_abs_vs_known_u": 2.0792660926360895e-09,
+        "solution_max_abs_vs_python_scipy": 3.961220240711327e-12,
+        "python_scipy_info": 0,
+        "true_relative_residual_recomputed_python": 8.88042567901637e-11,
+        "true_relative_residual_reported_cpp": 8.880424465693755e-11,
+        "true_residual_abs_difference": 1.2133226155824674e-17,
+        "iterations": 169,
+        "converged": true
+      },
+      "line_pcg": {
+        "solution_max_abs_vs_known_u": 9.467969741550064e-10,
+        "solution_max_abs_vs_python_scipy": 5.194178420708795e-13,
+        "python_scipy_info": 0,
+        "true_relative_residual_recomputed_python": 5.3157500227935684e-11,
+        "true_relative_residual_reported_cpp": 5.3157504512180814e-11,
+        "true_residual_abs_difference": 4.284245129563469e-18,
+        "iterations": 16,
+        "converged": true
+      }
+    },
+    "all_action_checks_pass": true,
+    "all_solver_checks_pass": true,
+    "passed": true
+  },
+  "timing": "not collected; correctness stage only"
+}

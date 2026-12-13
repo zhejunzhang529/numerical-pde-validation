@@ -1,0 +1,13 @@
+{
+  "git_head": "def7450abe53c903ac09e83c00bf21f282f6541d",
+  "source_sha256": "0479154917601995822f28595cd28aa7d6afd5e5fcc435de1060ce8afb4f18cb",
+  "config_sha256": "f510a92661e4bb31865299916c3620145cf009ccd17d46b2ba117526592a7249",
+  "phase": "algorithm_scan_extension",
+  "protocol_version": "V2_candidate_true_residual",
+  "reused_record_count": 4,
+  "new_record_count": 11,
+  "timeout_seconds": 300,
+  "compile_commands": {
+    "serial": "/usr/bin/clang++ -std=c++17 -O2 -Wall -Wextra -pedantic src/hpc_unified.cpp -o build/sc1_hpc_v2_serial"
+  }
+}

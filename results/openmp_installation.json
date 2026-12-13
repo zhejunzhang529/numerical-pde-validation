@@ -1,0 +1,21 @@
+{
+  "status": "installed_for_sc_openmp_only",
+  "brew_path": "/opt/homebrew/bin/brew",
+  "brew_version": "7.0.11",
+  "requested_formula": "libomp",
+  "actual_new_formulas": {
+    "cmake": "4.4.5",
+    "libomp": "23.1.4"
+  },
+  "reason_for_cmake": "Homebrew reported cmake as the build dependency because no bottle was available for this macOS 14 arm64 configuration.",
+  "libomp_prefix": "/opt/homebrew/opt/libomp",
+  "libomp_files_verified": [
+    "/opt/homebrew/opt/libomp/include/omp.h",
+    "/opt/homebrew/opt/libomp/lib/libomp.a",
+    "/opt/homebrew/opt/libomp/lib/libomp.dylib"
+  ],
+  "unrelated_upgrades": false,
+  "global_shell_configuration_modified": false,
+  "installation_command": "/opt/homebrew/bin/brew install --verbose libomp",
+  "note": "libomp remains keg-only and is referenced through project-local compile flags and executable rpath."
+}

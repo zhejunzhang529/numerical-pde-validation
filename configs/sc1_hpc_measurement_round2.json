@@ -1,0 +1,53 @@
+{
+  "purpose": "measurement-baseline-fix and reduced-copy pilot; independent of results/sc1_hpc_pilot",
+  "source_commit": "4247b47ad88e63d9980ff37df985904fc34cced0",
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "float_dtype": "float64",
+  "initial_guess": "zero",
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "correctness": {
+    "n": [3, 8, 16],
+    "epsilons": [0.0001, 0.1, 1.0],
+    "representations": ["matrix_free", "csr"],
+    "variants": ["baseline", "reduced_copy"],
+    "solvers": ["cg", "jacobi_pcg", "line_pcg"],
+    "openmp_threads": 2
+  },
+  "timed": {
+    "n": 512,
+    "epsilons": [0.0001, 1.0],
+    "representation": "matrix_free",
+    "solver": "line_pcg",
+    "variants": ["baseline", "reduced_copy"],
+    "implementations": ["serial_cpp", "openmp_1", "openmp_4", "openmp_12"],
+    "warmup_per_invocation": 1,
+    "timed_repeats_per_configuration": 7,
+    "order": "round-robin; reverse order on odd repeat rounds"
+  },
+  "profiling": {
+    "n": 512,
+    "epsilons": [0.0001, 1.0],
+    "representation": "matrix_free",
+    "solver": "line_pcg",
+    "variants": ["baseline", "reduced_copy"],
+    "threads": [1, 4],
+    "paired_repeats": 5,
+    "states": ["profile_0", "profile_1"],
+    "denominator": "complete solve wall time including workspace reset, iterations and final true residual verification"
+  },
+  "timing_boundaries": {
+    "operator_setup": "selected operator construction only",
+    "preconditioner_setup": "selected preconditioner construction only",
+    "workspace_setup": "one-time vector allocation before timed solve",
+    "solve": "workspace reset, iterations and final true residual verification; excludes input/output and all setup",
+    "total_with_operator": "operator setup + preconditioner setup + workspace setup + median solve",
+    "profiling": "module shares use complete solve time as the common denominator; unclassified is the remainder and is not called synchronization"
+  },
+  "resource_limits": {
+    "per_process_timeout_seconds": 180,
+    "n1024": "not run in this round"
+  }
+}

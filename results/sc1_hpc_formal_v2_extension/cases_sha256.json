@@ -1,0 +1,29 @@
+{
+  "generation_command": "python3 src/cpp_export_case.py --n 1024 --epsilon EPSILON --rhs-mode wide_144 --output results/sc1_hpc_formal_v2_extension/cases/n1024_epsTAG.txt",
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "source": "src/cpp_export_case.py and src/prototype.py",
+  "cases": {
+    "n1024_eps1e-04.txt": {
+      "sha256": "1412df1ffb501e13876e83a2b809c6be33a7721ae3950b0637192611da37ee7e",
+      "used_by": "reused pilot records; source case is results/sc1_hpc_formal_v2/cases/n1024_eps1e-04.txt"
+    },
+    "n1024_eps1e-03.txt": {
+      "sha256": "eac66cf0483628205018ba941c4bd4ce961890ecdfa86a4e2cbf3b7f56b9ec59",
+      "used_by": "new extension records"
+    },
+    "n1024_eps1e-02.txt": {
+      "sha256": "c8b21f8fdde3e27426088efbf56c1c5d7636be4e011add78d05aaab4d8e433ac",
+      "used_by": "reused CG/line-PCG pilot records; source case is results/sc1_hpc_formal_v2/cases/n1024_eps1e-02.txt"
+    },
+    "n1024_eps1e-01.txt": {
+      "sha256": "842e853e3fe36a42c1768d986f4bf464a7229bd63798d08e0a000d459161e0d1",
+      "used_by": "new extension records"
+    },
+    "n1024_eps1e+00.txt": {
+      "sha256": "4ffcfbdc1162d874c30ee0d7b5c41ffa294196877e84c32cc0ac0c9f65efba37",
+      "used_by": "reused line-PCG pilot records; source case is results/sc1_hpc_formal_v2/cases/n1024_eps1e+00.txt"
+    }
+  },
+  "package_note": "Large case vectors are omitted from the external analysis package; this manifest and the generation command preserve their provenance."
+}

@@ -1,85 +1,81 @@
-# Spectral structure and OpenMP scaling of line-PCG
+# Preconditioning and OpenMP Scaling for Anisotropic Diffusion
 
-[Code and saved results: GitHub](https://github.com/zhejunzhang529/numerical-pde-validation)
+[Code repository: GitHub](https://github.com/zhejunzhang529/numerical-pde-validation)
 
-## Research Background
+**Research Background.** The cost of solving anisotropic diffusion problems
+depends on both iterative convergence and the cost of each iteration. This
+study examines directional preconditioning, matrix representation and
+shared-memory parallelism as separate parts of the time to a verified solution.
 
-Solving an anisotropic diffusion equation efficiently requires more than adding
-threads. Strong directional coupling can make an iterative method spend most
-of its work resolving one set of grid lines. I compare CG with Jacobi-PCG and
-line-PCG to test whether a preconditioner aligned with those lines changes
-convergence, then measure the separate effect of OpenMP on the same solvers.
-
-## Methodology
-
-For
-$-\nabla\cdot(\operatorname{diag}(1,\varepsilon)\nabla u)=f$ on the unit square
-with homogeneous Dirichlet boundaries, $h=1/(n+1)$ and
-$A=I\otimes T+\varepsilon T\otimes I$, where
-$T=h^{-2}\operatorname{tridiag}(-1,2,-1)$. Let $i,j=1,\ldots,n$,
-$x_i=ih$ and $y_j=jh$, with $i$ the contiguous column index and $j$ the row
-index. The zero-based row-major storage index is
-$k=(j-1)n+(i-1)$. The discrete sine modes are
+**Methodology.** The model is
 
 \[
-v^{(p,q)}_{j,i}=\sin(p\pi i h)\sin(q\pi j h),
-\qquad \lambda_{pq}=\mu_p+\varepsilon\mu_q,
+-\nabla\cdot(\operatorname{diag}(1,\varepsilon)\nabla u)=f
 \]
 
-where $\mu_r=4h^{-2}\sin^2(r\pi/[2(n+1)])$. This ordering is consistent with
-$A=I\otimes T+\varepsilon T\otimes I$: the first term acts along $i$, and
-the second along $j$. The implemented line block is
-$M=I\otimes(T+2\varepsilon h^{-2}I)$, with one reused tridiagonal
-factorisation; its shared-basis eigenvalues are
-$\theta_{pq}=(\mu_p+\varepsilon\mu_q)/(\mu_p+2\varepsilon h^{-2})$.
+on the unit square with homogeneous Dirichlet boundaries. With
+`h=1/(n+1)` and `T=h^{-2}tridiag(-1,2,-1)`,
 
-Single-mode tests validate the stencil and the one-step zero-start CG result.
-The main algorithm diagnostic fixes the 144 modal coefficients of a manufactured
-solution $u$ and, for every $\varepsilon$, rebuilds $b=A(\varepsilon)u$.
-Thus each solver sees the same $A$, $b$ and zero initial vector at that point;
-the right-hand side is not held numerically constant across $\varepsilon$.
-The seven-point sweep uses $n=128$, $\varepsilon\in\{10^{-4},2\times10^{-4},
-5\times10^{-4},10^{-3},2\times10^{-3},5\times10^{-3},10^{-2}\}$ and
-$\mathrm{rtol}=10^{-10}$. CG and Jacobi-PCG have overlapping iteration counts
-in this constant-coefficient case. The separate timing panel is the formal
-$n=256$, $\varepsilon=10^{-2}$ C++/OpenMP benchmark on an Apple M3 Pro.
-Total time is setup plus median solve; error bars show the population standard
-deviation of seven solve-time repeats.
+\[
+A=I\otimes T+\varepsilon T\otimes I,\qquad
+M=I\otimes(T+2\varepsilon h^{-2}I).
+\]
 
-## Results and Discussion
+`M` is the row-wise line block-Jacobi preconditioner; one tridiagonal
+factorisation is prepared and reused. For fixed `n`, the preconditioned
+eigenvalues cluster around unity as `epsilon` decreases. With
+`mu_r=4h^{-2} sin^2(r pi/[2(n+1)])`,
+`theta_pq=(mu_p+epsilon mu_q)/(mu_p+2 epsilon h^{-2})` are the eigenvalues
+of `M^{-1}A`.
 
-Across the seven-point $n=128$ sweep, line-PCG requires 8--67 iterations,
-whereas CG and Jacobi-PCG require 321--699; all 21 true relative residuals
-satisfy the $10^{-10}$ stopping threshold. The overlap of CG and Jacobi-PCG
-is expected here: the constant-coefficient diagonal is a scalar multiple of
-the identity, so Jacobi changes scaling without changing the exact-arithmetic
-condition number. The line block retains the strong coupling direction,
-and its preconditioned spectrum
-$\theta_{pq}=(\mu_p+\varepsilon\mu_q)/(\mu_p+2\varepsilon h^{-2})$
-becomes more concentrated as $\varepsilon$ decreases. This is an
-RHS-dependent iteration result, not a claim that iteration reduction equals
-the same wall-time speedup or that every RHS behaves identically.
+A fixed 144-mode manufactured solution was used, with
+`b=A(epsilon)u` rebuilt for each epsilon. All solvers used double precision
+and a zero initial guess; convergence required the explicitly recomputed
+condition `||b-Ax||_2/||b||_2 <= 1e-10`.
 
-The formal $n=256$, $\varepsilon=10^{-2}$ case separately gives 141 line-PCG
-iterations versus 1400 for CG, with true relative residuals below
-$9.34\times10^{-11}$. The saved $n=16$, $\varepsilon=10^{-2}$ residual history
-and endpoint spectrum remain supplementary diagnostics rather than additional
-points in the seven-point curve.
+**Results and Discussion.** Under strong anisotropy (`epsilon=1e-4`, `n=512`),
+line-PCG uses 16 iterations and 0.0365 s, versus 1333 iterations and 1.25 s
+for CG, a measured ratio of about 34.2 times. At `epsilon=1`, it still uses
+fewer iterations (1192 versus 1554), but takes 2.61 s versus 1.47 s, so fewer
+iterations do not ensure a wall-time gain. Figure 1 merges the coincident CG
+and Jacobi-PCG convergence curves; the raw three-algorithm table remains in
+`figure_1_convergence_summary.csv`.
 
-The change in spectrum and iteration count is the algorithmic benefit of line
-preconditioning. The parallel benefit is measured separately for a fixed
-solver: $S(p)=T_{\mathrm{OpenMP-1}}/T_{\mathrm{OpenMP-p}}$,
-$E(p)=S(p)/p$, with $T_{\mathrm{serial}}/T_{\mathrm{OpenMP-p}}$ reported as
-a separate serial baseline. At four threads, line-PCG has $S(4)=2.25$,
-$E(4)=0.562$ and $T_{\mathrm{serial}}/T_4=2.19$; the corresponding CG values
-are $1.82$, $0.456$ and $1.76$.
+CSR denotes the compressed sparse-row operator, MF the matrix-free stencil,
+and Reduced the line apply with redundant copying and output initialisation
+removed. Across six common serial line-PCG cases, MF is 1.16--1.46 times
+faster than CSR; this combines representation and operator-implementation
+changes rather than isolating a single hardware effect. Profiling identified
+the line preconditioner as the largest single-thread cost, motivating Reduced.
+Five of six serial comparisons showed lower median times. At `n=512` and
+`epsilon=1e-4`, Reduced was 2.1 percent slower in the implementation study
+but 1.7 percent faster in the separate measurements used for Table 1.
 
-The study uses a constant-coefficient model, one Apple M3 Pro platform, four
-timed configurations and a constructed spectral RHS. The Python reference is
-CSR while the C++ implementation is matrix-free, so their absolute times are
-not directly comparable; cache, bandwidth and core-scheduling explanations
-were not separately measured.
+For `n=512`, `epsilon=1e-2`, the preconditioner share falls from 52.5 percent
+at one thread to 31.7 percent at twelve, while dot/reduction rises from 32.6
+percent to 40.4 percent of complete solve time. The 12-thread speedups are
+0.43, 1.63, 3.45 and 4.73 for `n=128,256,512,1024`. These are measured module
+shares, not hardware-bound diagnoses. The cumulative table is generated from
+full-precision saved records by
+`results/sc1_hpc_candidate/table_1_cumulative_speedup.tex`.
 
-References: Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM
-(2003); SciPy, `sparse.linalg.cg` documentation. The derivation and
-implementation are independent project work.
+The evidence is limited to a constant-coefficient model, a fixed
+manufactured-solution family, one Apple M3 Pro platform and the recorded
+compiler/runtime. The theoretical arithmetic intensities are logical access
+estimates, not measured DRAM traffic; peak RSS and hardware counters were not
+recorded. The fixed 144-mode solution gives `b=A(epsilon)u` separately for each
+epsilon, and implementations within a configuration share that `A` and `b`.
+Figure 1(b) reports medians and IQRs of seven solve times, with the same
+measured setup cost added to each time.
+
+## References
+
+Hestenes, M. R. and Stiefel, E. (1952), “Methods of conjugate gradients for
+solving linear systems,” *Journal of Research of the National Bureau of
+Standards*, 49, 409--436. DOI: 10.6028/jres.049.044.
+
+Saad, Y. (2003), *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM.
+
+Williams, S., Waterman, A. and Patterson, D. (2009), “Roofline: an insightful
+visual performance model for multicore architectures,” *Communications of the
+ACM*, 52(4), 65--76. DOI: 10.1145/1498765.1498785.

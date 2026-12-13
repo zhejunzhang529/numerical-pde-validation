@@ -1,0 +1,43 @@
+{
+  "purpose": "Independent completion of the n=1024 algorithm-convergence grid; the four qualifying n=1024 pilot records are reused by manifest rather than rerun.",
+  "protocol_version": "V2_candidate_true_residual",
+  "n": 1024,
+  "epsilons": [0.0001, 0.001, 0.01, 0.1, 1.0],
+  "solvers": ["cg", "jacobi_pcg", "line_pcg"],
+  "representation": "matrix_free",
+  "variant": "baseline",
+  "implementation": "serial_cpp",
+  "threads": 1,
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "float_dtype": "float64",
+  "initial_guess": "zero",
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "warmup": 0,
+  "repeats": 1,
+  "timeout_seconds": 300,
+  "reused_records": [
+    {
+      "epsilon": 0.0001,
+      "solver": "line_pcg",
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order000_n1024_eps1e-04_matrix_free_line_pcg_baseline_serial_cpp_profile0.json"
+    },
+    {
+      "epsilon": 0.01,
+      "solver": "line_pcg",
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order001_n1024_eps1e-02_matrix_free_line_pcg_baseline_serial_cpp_profile0.json"
+    },
+    {
+      "epsilon": 1.0,
+      "solver": "line_pcg",
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order002_n1024_eps1e+00_matrix_free_line_pcg_baseline_serial_cpp_profile0.json"
+    },
+    {
+      "epsilon": 0.01,
+      "solver": "cg",
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order003_n1024_eps1e-02_matrix_free_cg_baseline_serial_cpp_profile0.json"
+    }
+  ]
+}

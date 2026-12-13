@@ -1,0 +1,106 @@
+{
+  "purpose": "SC1 formal HPC expansion using V2 candidate-triggered explicit true-residual verification; independent of all prior result directories",
+  "protocol_version": "V2_candidate_true_residual",
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "float_dtype": "float64",
+  "initial_guess": "zero",
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "algorithm_scan": {
+    "n": [128, 256, 512],
+    "epsilons": [0.0001, 0.001, 0.01, 0.1, 1.0],
+    "representation": "matrix_free",
+    "variant": "baseline",
+    "implementations": ["serial_cpp"],
+    "solvers": ["cg", "jacobi_pcg", "line_pcg"],
+    "warmup": 0,
+    "repeats": 1
+  },
+  "n1024_pilot": {
+    "n": 1024,
+    "cases": [
+      {"epsilon": 0.0001, "solver": "line_pcg"},
+      {"epsilon": 0.01, "solver": "line_pcg"},
+      {"epsilon": 1.0, "solver": "line_pcg"},
+      {"epsilon": 0.01, "solver": "cg"}
+    ],
+    "representation": "matrix_free",
+    "variant": "baseline",
+    "warmup": 0,
+    "repeats": 1,
+    "timeout_seconds": 300
+  },
+  "algorithm_timing": {
+    "n": [256, 512],
+    "epsilons": [0.0001, 0.001, 0.01, 0.1, 1.0],
+    "representation": "matrix_free",
+    "variant": "baseline",
+    "solvers": ["cg", "line_pcg"],
+    "warmup": 1,
+    "repeats": 7,
+    "balanced_order": true
+  },
+  "representation": {
+    "n": [256, 512],
+    "epsilons": [0.0001, 0.01, 1.0],
+    "implementations": ["serial_cpp"],
+    "cases": [
+      {"representation": "csr", "solver": "cg", "variant": "baseline"},
+      {"representation": "csr", "solver": "line_pcg", "variant": "baseline"},
+      {"representation": "matrix_free", "solver": "line_pcg", "variant": "baseline"},
+      {"representation": "matrix_free", "solver": "line_pcg", "variant": "reduced_copy"},
+      {"representation": "matrix_free", "solver": "cg", "variant": "baseline"}
+    ],
+    "warmup": 1,
+    "repeats": 7,
+    "balanced_order": true
+  },
+  "scaling": {
+    "n": [128, 256, 512, 1024],
+    "epsilons": [0.0001, 0.01],
+    "extra_isotropic": {"n": 512, "epsilon": 1.0},
+    "variant": "reduced_copy",
+    "representation": "matrix_free",
+    "solver": "line_pcg",
+    "threads": [1, 2, 4, 6, 8, 12],
+    "warmup": 1,
+    "repeats": 7,
+    "include_serial_reference": true,
+    "n1024_isotropic_threads": [1, 4, 12],
+    "timeout_seconds": {"n512": 120, "n1024": 300}
+  },
+  "profiling": {
+    "n": [512, 1024],
+    "epsilons": [0.0001, 0.01],
+    "threads": [1, 4, 12],
+    "variant": "reduced_copy",
+    "representation": "matrix_free",
+    "solver": "line_pcg",
+    "paired_repeats": 3,
+    "timeout_seconds": {"n512": 120, "n1024": 300},
+    "denominator": "complete solve wall time including workspace reset, iterations and final true residual verification"
+  },
+  "cumulative_chain": {
+    "n": [512],
+    "epsilons": [0.0001, 0.01],
+    "steps": [
+      {"label": "A_csr_cg_serial", "representation": "csr", "solver": "cg", "variant": "baseline", "implementation": "serial_cpp"},
+      {"label": "B_csr_line_serial", "representation": "csr", "solver": "line_pcg", "variant": "baseline", "implementation": "serial_cpp"},
+      {"label": "C_mf_line_serial", "representation": "matrix_free", "solver": "line_pcg", "variant": "baseline", "implementation": "serial_cpp"},
+      {"label": "D_mf_line_reduced_serial", "representation": "matrix_free", "solver": "line_pcg", "variant": "reduced_copy", "implementation": "serial_cpp"},
+      {"label": "E_mf_line_reduced_omp1", "representation": "matrix_free", "solver": "line_pcg", "variant": "reduced_copy", "implementation": "openmp_1", "threads": 1},
+      {"label": "F_mf_line_reduced_omp4", "representation": "matrix_free", "solver": "line_pcg", "variant": "reduced_copy", "implementation": "openmp_4", "threads": 4},
+      {"label": "G_mf_line_reduced_omp12", "representation": "matrix_free", "solver": "line_pcg", "variant": "reduced_copy", "implementation": "openmp_12", "threads": 12}
+    ],
+    "warmup": 1,
+    "repeats": 7
+  },
+  "limits": {
+    "max_total_minutes": 90,
+    "do_not_run_n1024_full_scan_without_resource_review": true,
+    "do_not_lower_tolerance": true,
+    "do_not_change_rhs_on_failure": true
+  }
+}

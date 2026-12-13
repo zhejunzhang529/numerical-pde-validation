@@ -1,0 +1,444 @@
+{
+  "status": "cpp_serial_correctness_suite",
+  "config": {
+    "interior_points": [
+      3,
+      8,
+      32,
+      64
+    ],
+    "epsilons": [
+      1.0,
+      0.0001
+    ],
+    "rtol": 1e-10,
+    "atol": 0.0,
+    "maxiter": 10000,
+    "probe": "explicit corners, boundary midpoints, and interior midpoint",
+    "rhs": "fixed-seed random solution transformed by the same discrete operator",
+    "purpose": "matrix-free stencil and solver correctness, especially boundary indexing"
+  },
+  "executable": "<historical-research-repository>/build/cpp_serial",
+  "representation": "matrix_free_five_point_stencil",
+  "python_reference": "SciPy CSR matrix and LinearOperator preconditioners",
+  "timing": "not collected in correctness suite",
+  "cases": [
+    {
+      "tag": "n3_eps1e00",
+      "n": 3,
+      "epsilon": 1.0,
+      "rhs": "random_solution_seed_21261327",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 0.0,
+        "matrix_action_relative_max_abs": 0.0,
+        "jacobi_inverse_action_max_abs": 0.0,
+        "jacobi_inverse_action_relative_max_abs": 0.0,
+        "line_inverse_action_max_abs": 0.0,
+        "line_inverse_action_relative_max_abs": 0.0,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 1.1102230246251565e-16,
+            "solution_max_abs_vs_python_scipy": 1.1102230246251565e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.2911163035230905e-16,
+            "true_relative_residual_reported_cpp": 1.558534538508894e-16,
+            "true_residual_abs_difference": 2.674182349858035e-17,
+            "iterations": 5,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 1.1102230246251565e-16,
+            "solution_max_abs_vs_python_scipy": 1.1102230246251565e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.2911163035230905e-16,
+            "true_relative_residual_reported_cpp": 1.558534538508894e-16,
+            "true_residual_abs_difference": 2.674182349858035e-17,
+            "iterations": 5,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 1.7694179454963432e-16,
+            "solution_max_abs_vs_python_scipy": 2.220446049250313e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.2911163035230905e-16,
+            "true_relative_residual_reported_cpp": 1.558534538508894e-16,
+            "true_residual_abs_difference": 2.674182349858035e-17,
+            "iterations": 7,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n3_eps1e-04",
+      "n": 3,
+      "epsilon": 0.0001,
+      "rhs": "random_solution_seed_20261427",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 0.0,
+        "matrix_action_relative_max_abs": 0.0,
+        "jacobi_inverse_action_max_abs": 5.551115123125783e-17,
+        "jacobi_inverse_action_relative_max_abs": 5.551115123125783e-17,
+        "line_inverse_action_max_abs": 5.551115123125783e-17,
+        "line_inverse_action_relative_max_abs": 5.551115123125783e-17,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 1.1102230246251565e-16,
+            "solution_max_abs_vs_python_scipy": 1.3877787807814457e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.2458221004479302e-16,
+            "true_relative_residual_reported_cpp": 1.959843873809878e-16,
+            "true_residual_abs_difference": 7.140217733619477e-17,
+            "iterations": 9,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 1.1102230246251565e-16,
+            "solution_max_abs_vs_python_scipy": 2.220446049250313e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.481502713889826e-16,
+            "true_relative_residual_reported_cpp": 4.3373958196755927e-17,
+            "true_residual_abs_difference": 1.0477631319222667e-16,
+            "iterations": 9,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 5.094605293187726e-13,
+            "solution_max_abs_vs_python_scipy": 1.1102230246251565e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.157658271322906e-12,
+            "true_relative_residual_reported_cpp": 1.1576373992761406e-12,
+            "true_residual_abs_difference": 2.0872046765419734e-17,
+            "iterations": 3,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n8_eps1e00",
+      "n": 8,
+      "epsilon": 1.0,
+      "rhs": "random_solution_seed_21261827",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 0.0,
+        "matrix_action_relative_max_abs": 0.0,
+        "jacobi_inverse_action_max_abs": 0.0,
+        "jacobi_inverse_action_relative_max_abs": 0.0,
+        "line_inverse_action_max_abs": 1.734723475976807e-18,
+        "line_inverse_action_relative_max_abs": 1.734723475976807e-18,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 7.2090389213741446e-12,
+            "solution_max_abs_vs_python_scipy": 1.6653345369377348e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.914086923293377e-11,
+            "true_relative_residual_reported_cpp": 1.9140865191632267e-11,
+            "true_residual_abs_difference": 4.041301501878874e-18,
+            "iterations": 29,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 7.209011165798529e-12,
+            "solution_max_abs_vs_python_scipy": 2.7755575615628914e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 1.9140851403920657e-11,
+            "true_relative_residual_reported_cpp": 1.9140879844775107e-11,
+            "true_residual_abs_difference": 2.8440854450692455e-17,
+            "iterations": 29,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 2.612116078992699e-11,
+            "solution_max_abs_vs_python_scipy": 1.6653345369377348e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 4.434756287519526e-11,
+            "true_relative_residual_reported_cpp": 4.43475327785439e-11,
+            "true_residual_abs_difference": 3.0096651354380347e-17,
+            "iterations": 27,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n8_eps1e-04",
+      "n": 8,
+      "epsilon": 0.0001,
+      "rhs": "random_solution_seed_20261927",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 1.1368683772161603e-13,
+        "matrix_action_relative_max_abs": 7.796671479739271e-17,
+        "jacobi_inverse_action_max_abs": 6.938893903907228e-18,
+        "jacobi_inverse_action_relative_max_abs": 6.938893903907228e-18,
+        "line_inverse_action_max_abs": 2.7755575615628914e-17,
+        "line_inverse_action_relative_max_abs": 2.7755575615628914e-17,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 1.4785131452477174e-11,
+            "solution_max_abs_vs_python_scipy": 2.220446049250313e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 2.9794259292235606e-11,
+            "true_relative_residual_reported_cpp": 2.979428849434768e-11,
+            "true_residual_abs_difference": 2.920211207391628e-17,
+            "iterations": 24,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 1.4785325741506483e-11,
+            "solution_max_abs_vs_python_scipy": 2.7755575615628914e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 2.97942705794667e-11,
+            "true_relative_residual_reported_cpp": 2.979428494465117e-11,
+            "true_residual_abs_difference": 1.436518446746875e-17,
+            "iterations": 24,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 9.477656853773553e-11,
+            "solution_max_abs_vs_python_scipy": 2.498001805406602e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 8.261012127184082e-11,
+            "true_relative_residual_reported_cpp": 8.261011701108413e-11,
+            "true_residual_abs_difference": 4.260756696297521e-18,
+            "iterations": 3,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n32_eps1e00",
+      "n": 32,
+      "epsilon": 1.0,
+      "rhs": "random_solution_seed_21264227",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 0.0,
+        "matrix_action_relative_max_abs": 0.0,
+        "jacobi_inverse_action_max_abs": 4.336808689942018e-19,
+        "jacobi_inverse_action_relative_max_abs": 4.336808689942018e-19,
+        "line_inverse_action_max_abs": 1.0842021724855044e-19,
+        "line_inverse_action_relative_max_abs": 1.0842021724855044e-19,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 4.602443426371394e-11,
+            "solution_max_abs_vs_python_scipy": 1.1796119636642288e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 7.668800600395517e-11,
+            "true_relative_residual_reported_cpp": 7.668800054503893e-11,
+            "true_residual_abs_difference": 5.458916245976703e-18,
+            "iterations": 109,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 4.602443079426699e-11,
+            "solution_max_abs_vs_python_scipy": 9.71445146547012e-17,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 7.668801948862415e-11,
+            "true_relative_residual_reported_cpp": 7.668801335072987e-11,
+            "true_residual_abs_difference": 6.13789428152454e-18,
+            "iterations": 109,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 8.240295598649361e-11,
+            "solution_max_abs_vs_python_scipy": 9.71445146547012e-17,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 8.321170874937739e-11,
+            "true_relative_residual_reported_cpp": 8.321171357324773e-11,
+            "true_residual_abs_difference": 4.823870341448228e-18,
+            "iterations": 90,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n32_eps1e-04",
+      "n": 32,
+      "epsilon": 0.0001,
+      "rhs": "random_solution_seed_20264327",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 1.8189894035458565e-12,
+        "matrix_action_relative_max_abs": 9.27868341390459e-17,
+        "jacobi_inverse_action_max_abs": 8.673617379884035e-19,
+        "jacobi_inverse_action_relative_max_abs": 8.673617379884035e-19,
+        "line_inverse_action_max_abs": 2.2065682614424986e-15,
+        "line_inverse_action_relative_max_abs": 2.2065682614424986e-15,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 2.0331768820630591e-10,
+            "solution_max_abs_vs_python_scipy": 1.0824674490095276e-15,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 3.150422646465713e-11,
+            "true_relative_residual_reported_cpp": 3.150422369208761e-11,
+            "true_residual_abs_difference": 2.7725695228189993e-18,
+            "iterations": 99,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 2.0331766782330507e-10,
+            "solution_max_abs_vs_python_scipy": 1.5543122344752192e-15,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 3.150423302415559e-11,
+            "true_relative_residual_reported_cpp": 3.150423205995776e-11,
+            "true_residual_abs_difference": 9.641978271330773e-19,
+            "iterations": 99,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 3.682828816214956e-10,
+            "solution_max_abs_vs_python_scipy": 1.1934897514720433e-15,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 2.399965698529205e-11,
+            "true_relative_residual_reported_cpp": 2.39996577290975e-11,
+            "true_residual_abs_difference": 7.438054500051053e-19,
+            "iterations": 4,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n64_eps1e00",
+      "n": 64,
+      "epsilon": 1.0,
+      "rhs": "random_solution_seed_21267427",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 0.0,
+        "matrix_action_relative_max_abs": 0.0,
+        "jacobi_inverse_action_max_abs": 1.0842021724855044e-19,
+        "jacobi_inverse_action_relative_max_abs": 1.0842021724855044e-19,
+        "line_inverse_action_max_abs": 2.710505431213761e-20,
+        "line_inverse_action_relative_max_abs": 2.710505431213761e-20,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 1.013955308604153e-10,
+            "solution_max_abs_vs_python_scipy": 1.4224732503009818e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 9.819361545498855e-11,
+            "true_relative_residual_reported_cpp": 9.819361121292341e-11,
+            "true_residual_abs_difference": 4.2420651415649044e-18,
+            "iterations": 202,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 1.0139555167709702e-10,
+            "solution_max_abs_vs_python_scipy": 2.1510571102112408e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 9.819360907727883e-11,
+            "true_relative_residual_reported_cpp": 9.819361251990512e-11,
+            "true_residual_abs_difference": 3.44262629267583e-18,
+            "iterations": 202,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 1.4127742031799784e-10,
+            "solution_max_abs_vs_python_scipy": 1.0408340855860843e-16,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 8.424645398341767e-11,
+            "true_relative_residual_reported_cpp": 8.424645627785186e-11,
+            "true_residual_abs_difference": 2.2944341905603505e-18,
+            "iterations": 161,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    },
+    {
+      "tag": "n64_eps1e-04",
+      "n": 64,
+      "epsilon": 0.0001,
+      "rhs": "random_solution_seed_20267527",
+      "passed": true,
+      "checks": {
+        "matrix_action_max_abs": 7.275957614183426e-12,
+        "matrix_action_relative_max_abs": 9.566377503187783e-17,
+        "jacobi_inverse_action_max_abs": 0.0,
+        "jacobi_inverse_action_relative_max_abs": 0.0,
+        "line_inverse_action_max_abs": 5.898059818321144e-17,
+        "line_inverse_action_relative_max_abs": 5.898059818321144e-17,
+        "representation_is_explicitly_matrix_free": true,
+        "dof_order_is_row_major": true,
+        "solver_checks": {
+          "cg": {
+            "solution_max_abs_vs_known_u": 9.66371132421484e-10,
+            "solution_max_abs_vs_python_scipy": 1.0390993621101074e-15,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 9.947817263455051e-11,
+            "true_relative_residual_reported_cpp": 9.94781722054796e-11,
+            "true_residual_abs_difference": 4.2907090096756425e-19,
+            "iterations": 227,
+            "converged": true
+          },
+          "jacobi_pcg": {
+            "solution_max_abs_vs_known_u": 9.66371576510694e-10,
+            "solution_max_abs_vs_python_scipy": 1.887379141862766e-15,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 9.947816767280449e-11,
+            "true_relative_residual_reported_cpp": 9.947817100511134e-11,
+            "true_residual_abs_difference": 3.3323068558161607e-18,
+            "iterations": 227,
+            "converged": true
+          },
+          "line_pcg": {
+            "solution_max_abs_vs_known_u": 5.322923785772149e-11,
+            "solution_max_abs_vs_python_scipy": 1.1900203045200897e-15,
+            "python_scipy_info": 0,
+            "true_relative_residual_recomputed_python": 2.1011355991550798e-12,
+            "true_relative_residual_reported_cpp": 2.1011363281953866e-12,
+            "true_residual_abs_difference": 7.290403067671893e-19,
+            "iterations": 6,
+            "converged": true
+          }
+        },
+        "all_action_checks_pass": true,
+        "all_solver_checks_pass": true,
+        "passed": true
+      }
+    }
+  ],
+  "all_passed": true
+}

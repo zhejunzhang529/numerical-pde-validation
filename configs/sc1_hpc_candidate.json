@@ -1,0 +1,6 @@
+{
+  "analysis_root": "results/sc1_hpc_formal_v2_analysis",
+  "output_root": "results/sc1_hpc_candidate",
+  "formal_source_sha256": "0479154917601995822f28595cd28aa7d6afd5e5fcc435de1060ce8afb4f18cb",
+  "scope": "Saved-result analysis only; no solver execution or new timing"
+}

@@ -1,0 +1,59 @@
+{
+  "status": "sc1_hpc_formal_v2_audit",
+  "protocol_version": "V2_candidate_true_residual",
+  "phase_reports": {
+    "algorithm_scan": {
+      "expected_records": 45,
+      "records": 45,
+      "timed_repeats": 45,
+      "errors": [],
+      "passed": true
+    },
+    "n1024_pilot": {
+      "expected_records": 4,
+      "records": 4,
+      "timed_repeats": 4,
+      "errors": [],
+      "passed": true
+    },
+    "algorithm_timing": {
+      "expected_records": 20,
+      "records": 20,
+      "timed_repeats": 140,
+      "errors": [],
+      "passed": true
+    },
+    "representation": {
+      "expected_records": 30,
+      "records": 30,
+      "timed_repeats": 210,
+      "errors": [],
+      "passed": true
+    },
+    "scaling": {
+      "expected_records": 63,
+      "records": 63,
+      "timed_repeats": 441,
+      "errors": [],
+      "passed": true
+    },
+    "profiling": {
+      "expected_records": 24,
+      "records": 24,
+      "timed_repeats": 24,
+      "errors": [],
+      "passed": true
+    },
+    "cumulative_chain": {
+      "expected_records": 14,
+      "records": 14,
+      "timed_repeats": 98,
+      "errors": [],
+      "passed": true
+    }
+  },
+  "total_records": 200,
+  "total_timed_repeats": 962,
+  "all_timed_repeats_audited": true,
+  "all_checks_pass": true
+}

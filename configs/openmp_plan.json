@@ -1,0 +1,45 @@
+{
+  "status": "openmp_install_correctness_and_thread_benchmark_complete",
+  "current_compiler": "Apple clang 15.0.0 from /usr/bin/c++",
+  "minimal_install_candidate": "Homebrew libomp runtime, retaining the existing Apple clang frontend",
+  "install_command_proposal": "brew install libomp",
+  "compile_command_proposal": "c++ -std=c++17 -O2 -Wall -Wextra -pedantic -Xpreprocessor -fopenmp -I$(brew --prefix libomp)/include -L$(brew --prefix libomp)/lib -lomp src/cpp_serial.cpp -o build/cpp_serial_openmp",
+  "installation_executed": true,
+  "installed_formulas": {
+    "cmake": "4.4.5",
+    "libomp": "23.1.4"
+  },
+  "openmp_executable_built": true,
+  "serial_guard_revalidated": true,
+  "openmp_build_blocker": null,
+  "parallel_regions": [
+    "matrix-free stencil output loop over independent grid points",
+    "Jacobi inverse elementwise loop",
+    "line preconditioner over independent rows; each row's Thomas forward/backward sweep remains serial",
+    "CG vector updates and dot-product reductions"
+  ],
+  "serial_baseline": {
+    "compiler_flags": "-std=c++17 -O2 -Wall -Wextra -pedantic",
+    "threads": 1,
+    "representation": "matrix-free five-point stencil"
+  },
+  "thread_counts": [1, 2, 4, 6, 8, 12],
+  "test_cases": {
+    "interior_points": [128, 256],
+    "epsilons": [0.01, 0.0001],
+    "rhs": "same fixed-seed 144-mode RHS files as the serial benchmark, extended to the selected grids",
+    "rtol": 1e-10,
+    "atol": 0.0,
+    "maxiter": 10000,
+    "warmup": 1,
+    "repeats": 7
+  },
+  "fairness_rules": [
+    "serial and OpenMP builds use the same source, optimization level, RHS, initial vector, tolerance and maximum iterations",
+    "compare one-thread OpenMP with serial before interpreting scaling",
+    "exclude input/output from solve timing and report setup separately",
+    "record iterations and independently recomputed true relative residual for every run",
+    "set OMP_NUM_THREADS explicitly and record OMP_PROC_BIND/OMP_PLACES when supported",
+    "do not compare OpenMP timing directly with Python CSR timing as a pure thread or language effect"
+  ]
+}

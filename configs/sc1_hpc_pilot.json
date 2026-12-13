@@ -1,0 +1,43 @@
+{
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "float_dtype": "float64",
+  "initial_guess": "zero",
+  "pilot_cases": {
+    "matrix_free_serial_n256": {
+      "n": 256,
+      "epsilons": [0.0001, 0.01, 0.1, 1.0],
+      "solvers": ["cg", "jacobi_pcg", "line_pcg"]
+    },
+    "representation_n512": {
+      "n": 512,
+      "epsilons": [0.0001, 1.0],
+      "solvers": ["cg", "line_pcg"]
+    },
+    "openmp_n512": {
+      "n": 512,
+      "epsilon": 0.0001,
+      "solver": "line_pcg",
+      "threads": [1, 4, 12],
+      "warmup": 1,
+      "repeats": 3
+    },
+    "profiling": {
+      "n": 512,
+      "epsilons": [0.0001, 1.0],
+      "solver": "line_pcg",
+      "threads": [1, 4],
+      "warmup": 0,
+      "repeats": 1
+    }
+  },
+  "timeout_seconds": {"n256": 120, "n512": 180},
+  "timing_boundaries": {
+    "solve": "solver iterations only; excludes input generation, input/output and operator/preconditioner setup",
+    "preconditioner_plus_solve": "preconditioner setup plus median solve",
+    "total_with_operator": "operator construction plus preconditioner setup plus median solve"
+  }
+}

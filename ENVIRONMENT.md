@@ -7,5 +7,5 @@ Clang with `-std=c++17 -O2 -Wall -Wextra -pedantic`. OpenMP used Homebrew
 shell configuration was changed. The original and supplement records contain
 the compiler, flags, OpenMP runtime, thread counts, warm-up and repeat count.
 
-The review package excludes the build directory and binaries. Read-only audits
+The public package excludes the build directory and binaries. Read-only audits
 and plots require only Python, NumPy, Matplotlib and the saved JSON files.

@@ -1,0 +1,132 @@
+{
+  "status": "sc1_hpc_formal_v2_extension_audit",
+  "config": "configs/sc1_hpc_formal_v2_extension.json",
+  "source_protocol": "V2_candidate_true_residual",
+  "expected_complete_algorithm_grid": 15,
+  "new_record_count": 11,
+  "reused_record_count": 4,
+  "new_keys_unique": true,
+  "new_keys_are_non_reused": true,
+  "new_checks": [
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order00_n1024_eps1e-04_cg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.0001,
+        "cg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order01_n1024_eps1e-04_jacobi_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.0001,
+        "jacobi_pcg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order02_n1024_eps1e-03_cg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.001,
+        "cg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order03_n1024_eps1e-03_jacobi_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.001,
+        "jacobi_pcg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order04_n1024_eps1e-03_line_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.001,
+        "line_pcg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order05_n1024_eps1e-02_jacobi_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.01,
+        "jacobi_pcg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order06_n1024_eps1e-01_cg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.1,
+        "cg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order07_n1024_eps1e-01_jacobi_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.1,
+        "jacobi_pcg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order08_n1024_eps1e-01_line_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        0.1,
+        "line_pcg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order09_n1024_eps1e+00_cg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        1,
+        "cg"
+      ],
+      "passed": true
+    },
+    {
+      "path": "results/sc1_hpc_formal_v2_extension/records/order10_n1024_eps1e+00_jacobi_pcg_matrix_free_baseline_serial_cpp.json",
+      "key": [
+        1,
+        "jacobi_pcg"
+      ],
+      "passed": true
+    }
+  ],
+  "reuse_checks": [
+    {
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order000_n1024_eps1e-04_matrix_free_line_pcg_baseline_serial_cpp_profile0.json",
+      "source_sha256": "06116c18d382ba64ea2709b6c02a3ff2bf23a7084d04facc12a985387e745426",
+      "epsilon": 0.0001,
+      "solver": "line_pcg",
+      "passed": true
+    },
+    {
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order001_n1024_eps1e-02_matrix_free_line_pcg_baseline_serial_cpp_profile0.json",
+      "source_sha256": "a63093efdbb452456bbe51ae34564ecc840a090b38be151f5c54765ba56aa8ee",
+      "epsilon": 0.01,
+      "solver": "line_pcg",
+      "passed": true
+    },
+    {
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order002_n1024_eps1e+00_matrix_free_line_pcg_baseline_serial_cpp_profile0.json",
+      "source_sha256": "e68e69fa7a2125d09c22eb44211989c05107e8dd8232c68beb7db7fa4d58c8a8",
+      "epsilon": 1.0,
+      "solver": "line_pcg",
+      "passed": true
+    },
+    {
+      "source": "results/sc1_hpc_formal_v2/n1024_pilot/records/order003_n1024_eps1e-02_matrix_free_cg_baseline_serial_cpp_profile0.json",
+      "source_sha256": "6690b7640a4c72a21e9dd89573763d4bd1e7785e3d504ac1ad62a4c0f8a2419c",
+      "epsilon": 0.01,
+      "solver": "cg",
+      "passed": true
+    }
+  ],
+  "failure_paths": [],
+  "all_checks_pass": true
+}

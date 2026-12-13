@@ -1,0 +1,73 @@
+{
+  "status": "sc1_hpc_formal_v2_analysis_audit",
+  "solver_execution": false,
+  "csv_checks": {
+    "algorithm_scan_complete.csv": {
+      "expected_rows": 60,
+      "actual_rows": 60,
+      "passed": true
+    },
+    "algorithm_timing_repeats.csv": {
+      "expected_rows": 140,
+      "actual_rows": 140,
+      "passed": true
+    },
+    "representation_repeats.csv": {
+      "expected_rows": 210,
+      "actual_rows": 210,
+      "passed": true
+    },
+    "scaling_repeats.csv": {
+      "expected_rows": 441,
+      "actual_rows": 441,
+      "passed": true
+    },
+    "profiling_breakdown.csv": {
+      "expected_rows": 24,
+      "actual_rows": 24,
+      "passed": true
+    },
+    "cumulative_repeats.csv": {
+      "expected_rows": 98,
+      "actual_rows": 98,
+      "passed": true
+    }
+  },
+  "figure_checks": {
+    "figure_A_algorithm_convergence": {
+      "svg": true,
+      "pdf": true,
+      "png": true
+    },
+    "figure_B_verified_solution_time": {
+      "svg": true,
+      "pdf": true,
+      "png": true
+    },
+    "figure_C_operator_representation": {
+      "svg": true,
+      "pdf": true,
+      "png": true
+    },
+    "figure_D_openmp_strong_scaling": {
+      "svg": true,
+      "pdf": true,
+      "png": true
+    },
+    "figure_E_profiling_breakdown": {
+      "svg": true,
+      "pdf": true,
+      "png": true
+    },
+    "figure_F_cumulative_optimisation": {
+      "svg": true,
+      "pdf": true,
+      "png": true
+    }
+  },
+  "algorithm_scan_records": 60,
+  "source_sha256": "0479154917601995822f28595cd28aa7d6afd5e5fcc435de1060ce8afb4f18cb",
+  "analysis_script": "src/analyze_sc1_hpc_formal_v2.py",
+  "failure_paths": [],
+  "all_checks_pass": true
+}

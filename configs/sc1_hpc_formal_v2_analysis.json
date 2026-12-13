@@ -1,0 +1,9 @@
+{
+  "formal_root": "results/sc1_hpc_formal_v2",
+  "extension_root": "results/sc1_hpc_formal_v2_extension",
+  "output_root": "results/sc1_hpc_formal_v2_analysis",
+  "algorithm_scan_epsilons": [0.0001, 0.001, 0.01, 0.1, 1.0],
+  "scaling_epsilons": [0.0001, 0.01],
+  "scaling_threads": [1, 2, 4, 6, 8, 12],
+  "analysis_scope": "Saved V2 records only; no solver execution is performed by the analysis script. The n=1024 extension is merged with four explicitly marked reused pilot records for convergence evidence only."
+}

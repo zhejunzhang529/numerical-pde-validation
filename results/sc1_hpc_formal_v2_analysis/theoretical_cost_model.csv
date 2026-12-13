@@ -1,0 +1,9 @@
+component,flops_per_interior_point,logical_bytes_per_point,arithmetic_intensity_flops_per_byte,notes
+CSR SpMV (interior row; no row-pointer reuse),10.0,116.0,0.08620689655172414,"Five values, five int32 column indices, five input-vector reads, one output write and two int32 row-pointer reads; N=n^2 algebraic rows."
+CSR SpMV (interior row; shared endpoint pointer ideal),10.0,112.0,0.08928571428571429,Ideal logical reuse of one adjacent row-pointer endpoint; not a measurement of cache or DRAM reuse.
+matrix-free stencil (interior point),8.0,48.0,0.16666666666666666,"One diagonal product, four neighbour subtractions including epsilon scaling, and the final inv_h2 multiply; five input doubles and one output double."
+dot/reduction (same vector),2.0,8.0,0.25,One vector stream; reduction and synchronisation are not isolated by hardware counters.
+dot/reduction (distinct vectors),2.0,16.0,0.125,Two logical vector streams; actual cache/DRAM traffic is not measured.
+vector update,2.0,24.0,0.08333333333333333,Two vector reads and one updated-vector write; no allocation or write-allocate traffic assumed.
+"line Thomas apply (reduced-copy, n=512)",4.9921875,63.9375,0.0780791788856305,Source-level forward/back substitution estimate under the stated coefficient-read assumptions.
+"line Thomas apply (baseline copy overhead, n=512)",4.9921875,79.9375,0.06245113369820172,Reduced-copy estimate plus one logical input read and one output write; no heap allocation assumed.

@@ -1,0 +1,17 @@
+{
+  "git_head": "98737a3485dbe0dc76b695251b03965f6a135460",
+  "source_sha256": "0479154917601995822f28595cd28aa7d6afd5e5fcc435de1060ce8afb4f18cb",
+  "config_sha256": "a2c7e8258ccd7905462fb232178ccfe6c277df3c1dd31471fdc55c6148816b16",
+  "serial_executable": "<research-worktree>/build/sc1_hpc_v2_serial",
+  "openmp_executable": "<research-worktree>/build/sc1_hpc_v2_openmp",
+  "phase": "n1024_pilot",
+  "requested_entry_count": 4,
+  "record_count": 4,
+  "timeout_seconds": 300,
+  "warmup": 0,
+  "repeats": 1,
+  "compile_commands": {
+    "serial": "/usr/bin/clang++ -std=c++17 -O2 -Wall -Wextra -pedantic src/hpc_unified.cpp -o build/sc1_hpc_formal_serial",
+    "openmp": "/usr/bin/clang++ -std=c++17 -O2 -Wall -Wextra -pedantic -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -Wl,-rpath,/opt/homebrew/opt/libomp/lib src/hpc_unified.cpp -lomp -o build/sc1_hpc_formal_openmp"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "status": "external_review_benchmark_audit",
+  "source_result": "results/external_review_benchmark.json",
+  "checks": {
+    "status_is_supplement": true,
+    "scope_is_n256_only": true,
+    "scope_is_two_epsilons": true,
+    "scope_is_serial_openmp1_openmp4": true,
+    "original_not_replaced_by_output_path": true,
+    "all_timed_results_saved_and_valid": true,
+    "timed_execution_count_is_126": true,
+    "timed_execution_count_per_solver_is_42": true,
+    "all_required_checks_pass": true
+  },
+  "timed_execution_counts": {
+    "total": 126,
+    "per_solver": {
+      "cg": 42,
+      "jacobi_pcg": 42,
+      "line_pcg": 42
+    },
+    "definition": "2 epsilon cases x 3 run labels x 7 timed repeats; each solver therefore contributes 42 executions"
+  },
+  "run_checks": [
+    {
+      "case": "n256_eps1e-02",
+      "solver": "cg",
+      "runs": [
+        {
+          "run": "serial_cpp",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            1400
+          ],
+          "max_true_relative_residual": 9.156346606358713e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_1t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            1400
+          ],
+          "max_true_relative_residual": 9.215524457771831e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_4t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            1400
+          ],
+          "max_true_relative_residual": 9.237383465279851e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        }
+      ]
+    },
+    {
+      "case": "n256_eps1e-02",
+      "solver": "jacobi_pcg",
+      "runs": [
+        {
+          "run": "serial_cpp",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            1400
+          ],
+          "max_true_relative_residual": 9.272985522237231e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_1t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            1400
+          ],
+          "max_true_relative_residual": 9.272985522237231e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_4t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            1400
+          ],
+          "max_true_relative_residual": 9.314285908625779e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        }
+      ]
+    },
+    {
+      "case": "n256_eps1e-02",
+      "solver": "line_pcg",
+      "runs": [
+        {
+          "run": "serial_cpp",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            141
+          ],
+          "max_true_relative_residual": 9.320676471098483e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_1t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            141
+          ],
+          "max_true_relative_residual": 9.325870631180786e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_4t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            141
+          ],
+          "max_true_relative_residual": 9.33403599380346e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        }
+      ]
+    },
+    {
+      "case": "n256_eps1e-04",
+      "solver": "cg",
+      "runs": [
+        {
+          "run": "serial_cpp",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            651
+          ],
+          "max_true_relative_residual": 9.395239563788392e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_1t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            651
+          ],
+          "max_true_relative_residual": 9.392198228468282e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_4t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            651
+          ],
+          "max_true_relative_residual": 9.392720787828781e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        }
+      ]
+    },
+    {
+      "case": "n256_eps1e-04",
+      "solver": "jacobi_pcg",
+      "runs": [
+        {
+          "run": "serial_cpp",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            651
+          ],
+          "max_true_relative_residual": 9.352123256919141e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_1t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            651
+          ],
+          "max_true_relative_residual": 9.352123256919141e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_4t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            651
+          ],
+          "max_true_relative_residual": 9.350739354979717e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        }
+      ]
+    },
+    {
+      "case": "n256_eps1e-04",
+      "solver": "line_pcg",
+      "runs": [
+        {
+          "run": "serial_cpp",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            11
+          ],
+          "max_true_relative_residual": 1.4300846043715769e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_1t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            11
+          ],
+          "max_true_relative_residual": 1.4300833996836926e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        },
+        {
+          "run": "openmp_4t",
+          "timed_count": 7,
+          "all_converged": true,
+          "iterations": [
+            11
+          ],
+          "max_true_relative_residual": 1.4300837782789414e-11,
+          "residuals_within_rtol": true,
+          "total_recomputes": true
+        }
+      ]
+    }
+  ],
+  "independently_recomputed_speedups": [
+    {
+      "case": "n256_eps1e-02",
+      "solver": "cg",
+      "speedup_serial_over_openmp1": 0.9665040755854581,
+      "speedup_serial_over_openmp4": 1.62688080514427,
+      "speedup_openmp1_over_openmp4": 1.6832632642120933
+    },
+    {
+      "case": "n256_eps1e-02",
+      "solver": "jacobi_pcg",
+      "speedup_serial_over_openmp1": 0.9681239317869972,
+      "speedup_serial_over_openmp4": 1.6148811724984868,
+      "speedup_openmp1_over_openmp4": 1.6680521155155026
+    },
+    {
+      "case": "n256_eps1e-02",
+      "solver": "line_pcg",
+      "speedup_serial_over_openmp1": 0.9833870830048034,
+      "speedup_serial_over_openmp4": 2.1327152360930426,
+      "speedup_openmp1_over_openmp4": 2.1687444069088158
+    },
+    {
+      "case": "n256_eps1e-04",
+      "solver": "cg",
+      "speedup_serial_over_openmp1": 0.968188836528937,
+      "speedup_serial_over_openmp4": 1.6316624766156964,
+      "speedup_openmp1_over_openmp4": 1.6852729705760552
+    },
+    {
+      "case": "n256_eps1e-04",
+      "solver": "jacobi_pcg",
+      "speedup_serial_over_openmp1": 0.9654746349307022,
+      "speedup_serial_over_openmp4": 1.6158394206199471,
+      "speedup_openmp1_over_openmp4": 1.6736218251201653
+    },
+    {
+      "case": "n256_eps1e-04",
+      "solver": "line_pcg",
+      "speedup_serial_over_openmp1": 0.9778144012392895,
+      "speedup_serial_over_openmp4": 2.110305270905705,
+      "speedup_openmp1_over_openmp4": 2.1581859177274207
+    }
+  ],
+  "interpretation": "The supplement records 126 timed solver executions in total, 42 for each solver. Speedups are defined as T_serial/T_OpenMP and T_OpenMP-1/T_OpenMP; the saved timing values are not replaced or selected among the original full thread scan."
+}

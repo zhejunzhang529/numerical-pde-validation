@@ -1,0 +1,12 @@
+{
+  "interior_points": [32, 64, 128],
+  "epsilons": [1.0, 0.01, 0.0001],
+  "rhs_mode": "wide_144",
+  "wide_seed": 20261027,
+  "rtol": 1e-10,
+  "atol": 0.0,
+  "maxiter": 10000,
+  "warmup": 1,
+  "repeats": 7,
+  "timing_scope": "solver only; input/output excluded; preconditioner setup reported separately; total is setup plus median solve"
+}

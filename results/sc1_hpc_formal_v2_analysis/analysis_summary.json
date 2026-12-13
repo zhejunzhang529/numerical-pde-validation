@@ -1,0 +1,119 @@
+{
+  "script": "src/analyze_sc1_hpc_formal_v2.py",
+  "config": "configs/sc1_hpc_formal_v2_analysis.json",
+  "solver_execution": false,
+  "formal_audit": {
+    "status": "sc1_hpc_formal_v2_audit",
+    "protocol_version": "V2_candidate_true_residual",
+    "phase_reports": {
+      "algorithm_scan": {
+        "expected_records": 45,
+        "records": 45,
+        "timed_repeats": 45,
+        "errors": [],
+        "passed": true
+      },
+      "n1024_pilot": {
+        "expected_records": 4,
+        "records": 4,
+        "timed_repeats": 4,
+        "errors": [],
+        "passed": true
+      },
+      "algorithm_timing": {
+        "expected_records": 20,
+        "records": 20,
+        "timed_repeats": 140,
+        "errors": [],
+        "passed": true
+      },
+      "representation": {
+        "expected_records": 30,
+        "records": 30,
+        "timed_repeats": 210,
+        "errors": [],
+        "passed": true
+      },
+      "scaling": {
+        "expected_records": 63,
+        "records": 63,
+        "timed_repeats": 441,
+        "errors": [],
+        "passed": true
+      },
+      "profiling": {
+        "expected_records": 24,
+        "records": 24,
+        "timed_repeats": 24,
+        "errors": [],
+        "passed": true
+      },
+      "cumulative_chain": {
+        "expected_records": 14,
+        "records": 14,
+        "timed_repeats": 98,
+        "errors": [],
+        "passed": true
+      }
+    },
+    "total_records": 200,
+    "total_timed_repeats": 962,
+    "all_timed_repeats_audited": true,
+    "all_checks_pass": true
+  },
+  "extension_provenance": {
+    "git_head": "def7450abe53c903ac09e83c00bf21f282f6541d",
+    "source_sha256": "0479154917601995822f28595cd28aa7d6afd5e5fcc435de1060ce8afb4f18cb",
+    "config_sha256": "f510a92661e4bb31865299916c3620145cf009ccd17d46b2ba117526592a7249",
+    "phase": "algorithm_scan_extension",
+    "protocol_version": "V2_candidate_true_residual",
+    "reused_record_count": 4,
+    "new_record_count": 11,
+    "timeout_seconds": 300,
+    "compile_commands": {
+      "serial": "/usr/bin/clang++ -std=c++17 -O2 -Wall -Wextra -pedantic src/hpc_unified.cpp -o build/sc1_hpc_v2_serial"
+    }
+  },
+  "algorithm_scan_complete_records": 60,
+  "algorithm_scan_expected_records": 60,
+  "algorithm_scan_new_records": 11,
+  "algorithm_scan_reused_records": 4,
+  "rejected_candidates_in_complete_scan": 8,
+  "analysis_outputs": [
+    "results/sc1_hpc_formal_v2_analysis/algorithm_scan_complete.csv",
+    "results/sc1_hpc_formal_v2_analysis/algorithm_timing_repeats.csv",
+    "results/sc1_hpc_formal_v2_analysis/analysis_summary.json",
+    "results/sc1_hpc_formal_v2_analysis/audit.json",
+    "results/sc1_hpc_formal_v2_analysis/cumulative_repeats.csv",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_A_algorithm_convergence.pdf",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_A_algorithm_convergence.png",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_A_algorithm_convergence.svg",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_B_algorithm_timing_summary.csv",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_B_verified_solution_time.pdf",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_B_verified_solution_time.png",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_B_verified_solution_time.svg",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_C_operator_representation.pdf",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_C_operator_representation.png",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_C_operator_representation.svg",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_C_operator_representation_summary.csv",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_D_openmp_scaling_summary.csv",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_D_openmp_scaling_total_summary.csv",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_D_openmp_strong_scaling.pdf",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_D_openmp_strong_scaling.png",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_D_openmp_strong_scaling.svg",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_E_profiling_absolute_and_shares.csv",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_E_profiling_breakdown.pdf",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_E_profiling_breakdown.png",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_E_profiling_breakdown.svg",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_F_cumulative_optimisation.pdf",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_F_cumulative_optimisation.png",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_F_cumulative_optimisation.svg",
+    "results/sc1_hpc_formal_v2_analysis/figures/figure_F_cumulative_summary.csv",
+    "results/sc1_hpc_formal_v2_analysis/profiling_breakdown.csv",
+    "results/sc1_hpc_formal_v2_analysis/rejected_candidates.csv",
+    "results/sc1_hpc_formal_v2_analysis/representation_repeats.csv",
+    "results/sc1_hpc_formal_v2_analysis/scaling_repeats.csv",
+    "results/sc1_hpc_formal_v2_analysis/theoretical_cost_model.csv"
+  ],
+  "cost_model_scope": "Analytic operation/access estimates only; no measured bandwidth or hardware counters."
+}

@@ -1,0 +1,6 @@
+solver,representation,variant,total_seconds,label
+cg,csr,baseline,1.774795209,CSR CG
+cg,matrix_free,baseline,1.267169166,Matrix-free CG
+line_pcg,csr,baseline,0.049854166,CSR line-PCG
+line_pcg,matrix_free,baseline,0.037132041,Matrix-free line-PCG
+line_pcg,matrix_free,reduced_copy,0.037902833,Reduced-copy line-PCG

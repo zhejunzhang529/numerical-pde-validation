@@ -1,0 +1,651 @@
+{
+  "status": "final_evidence_audit",
+  "source_commit_at_generation": "pending_commit",
+  "sources": [
+    "results/openmp_benchmark.json",
+    "results/cpp_correctness_suite_openmp.json",
+    "results/final_figures/sc_openmp_plot_data.json",
+    "src/cpp_serial.cpp",
+    "src/prototype.py"
+  ],
+  "checks": {
+    "four_configurations_not_four_rhs_draws": true,
+    "correctness_suite_passed": true,
+    "timing_protocol_recorded": true,
+    "all_solver_runs_converged_and_totals_recompute": true,
+    "speedup_references_recompute_from_saved_times": true,
+    "all_required_checks_pass": true
+  },
+  "run_checks": [
+    {
+      "case": "n128_eps1e-02",
+      "openmp_threads": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "case": "n128_eps1e-04",
+      "openmp_threads": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "case": "n256_eps1e-02",
+      "openmp_threads": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "case": "n256_eps1e-04",
+      "openmp_threads": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    }
+  ],
+  "speedup_checks": [
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_1t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_2t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_4t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_6t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_8t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_12t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_1t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_2t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_4t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_6t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_8t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_12t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_1t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_2t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_4t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_6t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_8t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-02",
+      "run": "openmp_12t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_1t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_2t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_4t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_6t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_8t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_12t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_1t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_2t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_4t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_6t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_8t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_12t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_1t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_2t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_4t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_6t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_8t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n128_eps1e-04",
+      "run": "openmp_12t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_1t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_2t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_4t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_6t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_8t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_12t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_1t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_2t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_4t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_6t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_8t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_12t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_1t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_2t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_4t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_6t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_8t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-02",
+      "run": "openmp_12t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_1t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_2t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_4t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_6t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_8t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_12t",
+      "solver": "cg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_1t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_2t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_4t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_6t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_8t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_12t",
+      "solver": "jacobi_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_1t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_2t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_4t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_6t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_8t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    },
+    {
+      "case": "n256_eps1e-04",
+      "run": "openmp_12t",
+      "solver": "line_pcg",
+      "serial_speedup_matches": true,
+      "openmp1_speedup_recomputes": true,
+      "plot_values_match_independent_recompute": true
+    }
+  ],
+  "decision_on_optional_experiments": {
+    "A_interleaved_representative_timing": "skipped: four configurations already have seven repeated timings, explicit standard deviations, and saved per-run outputs",
+    "B_one_larger_grid": "skipped: n=128 and n=256 already provide a limited size comparison; no core claim requires extrapolation beyond n=256"
+  },
+  "limitations": [
+    "The formal C++ benchmark does not separately time one preconditioner application; setup and solver/total definitions are reported instead.",
+    "The measured hardware is one Apple arm64 machine; no cache, bandwidth, or performance/efficiency-core attribution is made."
+  ]
+}

@@ -12,9 +12,9 @@ the independent diagnostic and V2 records under
 
 V1 stopped when the recursively updated residual first satisfied
 
-\[
+$$
 \|r_k\|_2 \le \max(\mathrm{atol},\mathrm{rtol}\,\|b\|_2),
-\]
+$$
 
 then recomputed `r_true = b - A x` after leaving the iteration loop.  At the
 failure candidate, iteration 2386, the recursive relative residual was
@@ -24,10 +24,10 @@ therefore failed its final true-residual check.
 
 The diagnostic also computes the residual vector gap
 
-\[
+$$
 g_k = r_{\mathrm{true}}-r_{\mathrm{rec}},\qquad
 \|g_k\|_2/\|b\|_2,
-\]
+$$
 
 rather than subtracting two scalar norms.  At iteration 2386 the measured
 relative gap was `2.4289151703e-12`.  This demonstrates a finite difference

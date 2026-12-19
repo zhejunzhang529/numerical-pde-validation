@@ -9,17 +9,17 @@ shared-memory parallelism as separate parts of the time to a verified solution.
 
 **Methodology.** The model is
 
-\[
+$$
 -\nabla\cdot(\operatorname{diag}(1,\varepsilon)\nabla u)=f
-\]
+$$
 
 on the unit square with homogeneous Dirichlet boundaries. With
 `h=1/(n+1)` and `T=h^{-2}tridiag(-1,2,-1)`,
 
-\[
+$$
 A=I\otimes T+\varepsilon T\otimes I,\qquad
 M=I\otimes(T+2\varepsilon h^{-2}I).
-\]
+$$
 
 `M` is the row-wise line block-Jacobi preconditioner; one tridiagonal
 factorisation is prepared and reused. For fixed `n`, the preconditioned

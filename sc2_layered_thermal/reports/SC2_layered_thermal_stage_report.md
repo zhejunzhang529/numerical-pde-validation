@@ -8,29 +8,29 @@ A finite-volume scheme can conserve heat while still approximating a temperature
 
 ## Methodology
 
-We solve \(-\nabla\cdot(k(z)\nabla T)=0\) on the unit square. The lower half has \(k_-=1\), the upper half \(k_+=4\), the side walls are insulated, the bottom has \(T=0\), and the top has \(T=1+0.25\cos(\pi x)\). Ideal contact imposes continuous temperature and normal heat flux. The interface is aligned with a cell face on all grids \(n=16,32,64,128,256\), with \(h=1/n\).
+We solve $-\nabla\cdot(k(z)\nabla T)=0$ on the unit square. The lower half has $k_-=1$, the upper half $k_+=4$, the side walls are insulated, the bottom has $T=0$, and the top has $T=1+0.25\cos(\pi x)$. Ideal contact imposes continuous temperature and normal heat flux. The interface is aligned with a cell face on all grids $n=16,32,64,128,256$, with $h=1/n$.
 
-For \(d_-=d_+=h/2\), the two half-cell resistances are in series:
+For $d_-=d_+=h/2$, the two half-cell resistances are in series:
 
-\[
+$$
 R_{f,h}=\frac{h/2}{k_-}+\frac{h/2}{k_+}=\frac{5h}{8},\quad k_h=1.6,
 \qquad k_a=\frac{k_-+k_+}{2}=2.5,\quad R_{f,a}=\frac{h}{k_a}=\frac{2h}{5}.
-\]
+$$
 
-The cosine component has zero horizontal mean, so the mean heat flux is determined by the uniform mode. Thus \(R_{\rm exact}=1/2+1/8=5/8\), giving
+The cosine component has zero horizontal mean, so the mean heat flux is determined by the uniform mode. Thus $R_{\rm exact}=1/2+1/8=5/8$, giving
 
-\[
+$$
 R_h=\frac58,\qquad R_a=\frac58-\frac{9h}{40},\qquad
 E_{\rm mean}=\frac{9h}{25-9h}=\frac9{25}h+O(h^2).
-\]
+$$
 
-The code defines the signed downward heat-flux component as \(q_{\rm down}=k\,\partial T/\partial z\). Temperature error is the cell-centre RMS norm; local interface error is the relative \(L^2\) error of the signed interface heat flux; mean-flux error is the relative error of the equal-width bottom-face mean.
+The code defines the signed downward heat-flux component as $q_{\rm down}=k\,\partial T/\partial z$. Temperature error is the cell-centre RMS norm; local interface error is the relative $L^2$ error of the signed interface heat flux; mean-flux error is the relative error of the equal-width bottom-face mean.
 
 ## Results and Discussion
 
-The predicted arithmetic mean-flux errors agree with the computed values to within \(3.3\times10^{-13}\) in absolute error. Harmonic errors are at roundoff and have no assigned order. Over the two finest intervals, harmonic averaging is approximately second-order in temperature and local interface flux, whereas arithmetic is first-order.
+The predicted arithmetic mean-flux errors agree with the computed values to within $3.3\times10^{-13}$ in absolute error. Harmonic errors are at roundoff and have no assigned order. Over the two finest intervals, harmonic averaging is approximately second-order in temperature and local interface flux, whereas arithmetic is first-order.
 
-At \(n=256\), arithmetic has heat-balance error \(2.41\times10^{-12}\) but local interface-flux error \(1.4276\times10^{-3}\), while harmonic gives \(4.3191\times10^{-7}\). A shared face flux enforces conservation without guaranteeing local accuracy: the near-roundoff mean-flux result is specific to this aligned uniform mode, while local errors remain finite. These orders apply only to the stated norms, geometry and illustrative conductivities; the cosine mode is verified numerically rather than covered by the scalar proof.
+At $n=256$, arithmetic has heat-balance error $2.41\times10^{-12}$ but local interface-flux error $1.4276\times10^{-3}$, while harmonic gives $4.3191\times10^{-7}$. A shared face flux enforces conservation without guaranteeing local accuracy: the near-roundoff mean-flux result is specific to this aligned uniform mode, while local errors remain finite. These orders apply only to the stated norms, geometry and illustrative conductivities; the cosine mode is verified numerically rather than covered by the scalar proof.
 
 ## Reproducibility
 

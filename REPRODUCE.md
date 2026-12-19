@@ -180,3 +180,8 @@ virtual environments, large case/RHS vectors and private files. The V2 audit
 records 200 logical records and 962 timed executions; some analysis tables
 reuse saved records, as stated in their provenance. No peak-memory measurement,
 hardware counter measurement or external dataset is implied by the package.
+
+`results/final_evidence_audit.json` retains the historical value
+`source_commit_at_generation: pending_commit`. That field was not backfilled;
+the current source commit and the recorded provenance files are kept as
+separate, explicit evidence.

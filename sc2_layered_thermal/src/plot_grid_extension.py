@@ -95,6 +95,18 @@ def main() -> None:
     data = json.loads(INPUT.read_text())
     rows = data["all_rows"]
     write_tables(data)
+    plt.rcParams.update({
+        "font.family": "serif",
+        "mathtext.fontset": "cm",
+        "font.size": 11,
+        "axes.titlesize": 12,
+        "axes.labelsize": 10.5,
+        "xtick.labelsize": 10,
+        "ytick.labelsize": 10,
+        "legend.fontsize": 9,
+        "savefig.facecolor": "white",
+        "figure.facecolor": "white",
+    })
     n_values = [16, 32, 64, 128, 256]
     styles = {
         "harmonic": {"color": "#4477AA", "marker": "o", "linestyle": "-"},
@@ -102,9 +114,9 @@ def main() -> None:
     }
     metrics = [
         ("temperature_l2_cell_center", "Temperature RMS error"),
-        ("interface_downward_heat_flux_l2_relative_error", "Interface signed $q_{\\mathrm{down}}$ relative $L^2$ error"),
+        ("interface_downward_heat_flux_l2_relative_error", "Interface flux error"),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.25), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.0, 2.75), constrained_layout=False)
     for axis, (metric, ylabel) in zip(axes, metrics):
         for method in ["harmonic", "arithmetic"]:
             method_rows = sorted((row for row in rows if row["method"] == method), key=lambda row: row["nx"])
@@ -125,9 +137,12 @@ def main() -> None:
         axis.set_xlabel("Cells per direction, $n$")
         axis.set_ylabel(ylabel)
         axis.grid(True, which="major", alpha=0.28)
-        axis.legend(fontsize=8, loc="best")
     axes[0].set_title("(a) Cell-centre temperature")
     axes[1].set_title("(b) Local interface flux")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.98),
+               ncol=4, columnspacing=1.4, fontsize=10.5, frameon=False)
+    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.18, top=0.70, wspace=0.24)
     save_figure(fig, "grid_extension_convergence")
     print(json.dumps({
         "input": str(INPUT),

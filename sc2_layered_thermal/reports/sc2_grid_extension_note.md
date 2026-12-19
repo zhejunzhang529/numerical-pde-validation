@@ -1,21 +1,18 @@
-# SC2 five-grid extension
+# SC2 five-grid validation
 
 ## Protocol and provenance
 
-This extension adds only four cases to the saved 16, 32 and 64 results:
-harmonic and arithmetic interface averaging at `n=128` and `n=256`.  The
-continuous problem, aligned interface, cell-centre finite-volume assembly,
-analytic reference, `float64` arithmetic and SciPy `spsolve` are unchanged.
-Here `n` is the number of cells in each horizontal direction, each layer has
-`n/2` vertical cells, and `h_x=h_z=1/n`.  The signed convention remains
-`q_down = k dT/dz`, positive downwards.
+The study uses five aligned grids, `n=16,32,64,128,256`, with harmonic and
+arithmetic interface averaging.  The continuous problem, cell-centre
+finite-volume assembly, analytic reference, `float64` arithmetic and SciPy
+`spsolve` are fixed.  Here `n` is the number of cells in each horizontal
+direction, each layer has `n/2` vertical cells, and `h_x=h_z=1/n`.  The signed
+convention is `q_down = k dT/dz`, positive downwards.
 
-The six coarse-grid rows were reused from
-`results/validation.json`; their source SHA-256 is recorded in
-`results/grid_extension.json`.  The four fine-grid rows were run by
-`src/run_grid_extension.py`.  The new-case timing includes assembly, direct
-solve, diagnostics and recomputation of the true linear-system residual, but
-excludes JSON serialization.  Peak memory was not measured.
+The source SHA-256 and row provenance are recorded in
+`results/grid_extension.json`.  Case timing includes assembly, direct solve,
+diagnostics and recomputation of the true linear-system residual, but excludes
+JSON serialization.  Peak memory was not measured.
 
 ## Five-grid errors
 
@@ -23,6 +20,13 @@ The temperature RMS is the cell-centre root-mean-square error.  The interface
 quantity is the relative (L^2) error of the signed local interface
 `q_down`; the mean-flux column is the relative error of the equal-width bottom
 boundary mean against the analytic cross-section mean.
+
+For the uniform mode, the exact resistance is
+`R_exact=1/2+1/8=5/8`.  With `d_-=d_+=h/2`, harmonic averaging gives
+`R_h=5/8`, while arithmetic averaging gives
+`R_a=5/8-9h/40`.  Thus the arithmetic mean-flux relative error is
+`9h/(25-9h)=(9/25)h+O(h^2)`.  The saved five-grid comparison is in
+`results/mean_flux_derivation_check.csv`.
 
 | method | n | temperature RMS | temperature max | interface signed q_down rel. L2 | bottom mean-flux rel. error | true residual | heat balance | new-case time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -56,7 +60,7 @@ is between (10^{-15}) and (10^{-13}), so an apparent order would mainly
 describe floating-point cancellation rather than discretization.
 
 The two-panel figure `results/grid_extension_convergence.svg` (also PDF and
-PNG) shows the five measured grid points.  The (O(h^2)) and (O(h)) lines
+PNG) shows the five measured grid points.  The `O(h^2)` and `O(h)` lines
 are slope references anchored at the `n=16` error of the corresponding metric;
 they are not fits and do not add data points.
 

@@ -1,68 +1,41 @@
-# Finite-volume heat conduction across a layered interface
+# Finite-Volume Heat Conduction Across a Layered Interface
 
-[Code and saved results: GitHub](https://github.com/zhejunzhang529/numerical-pde-validation)
+**Code repository:** [GitHub](https://github.com/zhejunzhang529/numerical-pde-validation)
 
 ## Research Background
 
-A finite-volume solution can conserve heat and still predict the wrong
-temperature field. I investigate this distinction in a two-layer conductor by
-comparing harmonic and arithmetic averaging at the material interface.
+A finite-volume scheme can conserve heat while still approximating a temperature field or a local interface flux inaccurately. This study isolates that distinction in a two-layer conductor: the interface treatment must represent the physical resistance of two adjacent half-cells.
 
 ## Methodology
 
-The model is \(-\nabla\cdot(k(z)\nabla T)=0\) on the unit square. The
-piecewise-constant conductivities are (k=1) in the lower half and (k=4)
-in the upper half, with insulated side walls, (T=0) at the bottom, and
-\(T=1+0.25\cos(\pi x)\) at the top. Ideal contact imposes continuous
-temperature and normal heat flux; the interface is aligned with a cell face.
+We solve \(-\nabla\cdot(k(z)\nabla T)=0\) on the unit square. The lower half has \(k_-=1\), the upper half \(k_+=4\), the side walls are insulated, the bottom has \(T=0\), and the top has \(T=1+0.25\cos(\pi x)\). Ideal contact imposes continuous temperature and normal heat flux. The interface is aligned with a cell face on all grids \(n=16,32,64,128,256\), with \(h=1/n\).
 
-For half-cell distances (d_-) and (d_+), the serial face resistance is
-\(R_f=d_-/k_-+d_+/k_+\), giving
-\(k_h=(d_-+d_+)/R_f\); the arithmetic alternative is
-\(k_a=(k_-+k_+)/2\). Both schemes use one face flux and conserve the assembled
-balance, but only the harmonic value represents the two serial half-cell
-resistances. The analytic reference combines a uniform component with a
-matched hyperbolic cosine mode.
+For \(d_-=d_+=h/2\), the two half-cell resistances are in series:
 
-The signed component \(q_{\mathrm{down}}=k\,dT/dz\) is positive downwards;
-near the top boundary it reaches about \(-1.3901\), while interface and
-cross-section means remain positive. Temperature error is the cell-centre RMS
-norm, local interface error is a signed relative (L^2) norm of
-\(q_{\mathrm{down}}\), and mean-flux error compares the bottom-boundary mean
-with the analytic cross-section mean.
+\[
+R_{f,h}=\frac{h/2}{k_-}+\frac{h/2}{k_+}=\frac{5h}{8},\quad k_h=1.6,
+\qquad k_a=\frac{k_-+k_+}{2}=2.5,\quad R_{f,a}=\frac{h}{k_a}=\frac{2h}{5}.
+\]
+
+The cosine component has zero horizontal mean, so the mean heat flux is determined by the uniform mode. Thus \(R_{\rm exact}=1/2+1/8=5/8\), giving
+
+\[
+R_h=\frac58,\qquad R_a=\frac58-\frac{9h}{40},\qquad
+E_{\rm mean}=\frac{9h}{25-9h}=\frac9{25}h+O(h^2).
+\]
+
+The code defines the signed downward heat-flux component as \(q_{\rm down}=k\,\partial T/\partial z\). Temperature error is the cell-centre RMS norm; local interface error is the relative \(L^2\) error of the signed interface heat flux; mean-flux error is the relative error of the equal-width bottom-face mean.
 
 ## Results and Discussion
 
-The five-grid study uses (n=16,32,64,128,256), (h=1/n), the same
-continuous problem, and an interface coincident with a grid face. From
-64\(\to\)128 and 128\(\to\)256, harmonic averaging gives temperature RMS
-orders 1.9986 and 1.9996, and local interface-flux orders 1.9989 and 1.9997.
-Arithmetic averaging gives the corresponding orders 1.0041, 1.0021 and 1.0040,
-1.0020. The full temperature maximum-norm results and all ten scalar rows are
-in [`grid_extension_table.csv`](../results/grid_extension_table.csv).
+The predicted arithmetic mean-flux errors agree with the computed values to within \(3.3\times10^{-13}\) in absolute error. Harmonic errors are at roundoff and have no assigned order. Over the two finest intervals, harmonic averaging is approximately second-order in temperature and local interface flux, whereas arithmetic is first-order.
 
-The harmonic bottom mean-flux errors at (n=128) and (n=256) are
-\(4.36\times10^{-14}\) and \(3.52\times10^{-13}\), so no meaningful order is
-assigned near roundoff. Arithmetic mean-flux orders are 1.0041 and 1.0020.
-The near-roundoff mean-flux error is specific to this aligned configuration
-and its uniform mode; local flux errors remain finite.
+At \(n=256\), arithmetic has heat-balance error \(2.41\times10^{-12}\) but local interface-flux error \(1.4276\times10^{-3}\), while harmonic gives \(4.3191\times10^{-7}\). A shared face flux enforces conservation without guaranteeing local accuracy: the near-roundoff mean-flux result is specific to this aligned uniform mode, while local errors remain finite. These orders apply only to the stated norms, geometry and illustrative conductivities; the cosine mode is verified numerically rather than covered by the scalar proof.
 
-The four fine-grid systems have true linear-system residuals between
-\(1.92\times10^{-15}\) and \(2.71\times10^{-15}\), with heat-balance errors
-below \(2.5\times10^{-12}\). A small algebraic residual alone does not prove
-small continuous-solution error. The conclusion is limited to this aligned
-two-layer model, illustrative conductivities, one cosine mode and the tested
-platform.
+## Reproducibility
 
-The main figure is [`grid_extension_convergence.svg`](../results/grid_extension_convergence.svg).
-Its dotted (O(h^2)) and dashed (O(h)) lines are (C n^{-2}) and (C n^{-1})
-slope references, anchored in each panel at fixed offsets of 0.65 times the
-harmonic (n=16) error and 1.35 times the arithmetic (n=16) error. They are
-not fits. The temperature field, original three-grid plot and broader error
-plot remain available as supplementary figures.
+The physical-domain diagram is generated by `sc2_layered_thermal/src/plot_physical_interface.py`. The five-grid convergence figure and scalar tables are redrawn from `sc2_layered_thermal/results/grid_extension.json` by `sc2_layered_thermal/src/plot_grid_extension.py`. The saved records include the linear-system residual and heat-balance diagnostics; peak memory was not measured.
 
 ## References
 
-Eymard, Gallouët and Herbin, *Finite Volume Methods*, *Handbook of Numerical
-Analysis* VII (2000), DOI 10.1016/S1570-8659(00)07005-8; Patankar, *Numerical
-Heat Transfer and Fluid Flow* (1980).
+Eymard, Gallouët and Herbin, *Finite Volume Methods*, *Handbook of Numerical Analysis* VII (2000), DOI 10.1016/S1570-8659(00)07005-8. Patankar, *Numerical Heat Transfer and Fluid Flow* (1980).

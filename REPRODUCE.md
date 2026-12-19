@@ -25,14 +25,18 @@ OpenMP runtime such as Homebrew `libomp` on Apple arm64.
 ## Saved-result audit and redraw
 
 ```bash
-SC_REPRO_ROOT=$(mktemp -d /tmp/sc_saved_results.XXXXXX)
+SC_REPRO_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/sc_saved_results.XXXXXX")
 cp -R . "$SC_REPRO_ROOT/repository"
 cd "$SC_REPRO_ROOT/repository"
 python3 tools/audit_saved_results.py
-MPLBACKEND=Agg MPLCONFIGDIR=/tmp/sc_plot_sc1 \
-  python3 src/plot_sc1_epsilon_sweep.py
-MPLBACKEND=Agg MPLCONFIGDIR=/tmp/sc_plot_sc2 \
+MPLBACKEND=Agg MPLCONFIGDIR="${TMPDIR:-/tmp}/sc_plot_sc1" \
+  python3 src/analyze_sc1_hpc_formal_v2.py \
+  --config configs/sc1_hpc_formal_v2_analysis.json
+MPLBACKEND=Agg MPLCONFIGDIR="${TMPDIR:-/tmp}/sc_plot_sc2" \
+  python3 sc2_layered_thermal/src/plot_physical_interface.py
+MPLBACKEND=Agg MPLCONFIGDIR="${TMPDIR:-/tmp}/sc_plot_sc2" \
   python3 sc2_layered_thermal/src/plot_grid_extension.py
+python3 sc2_layered_thermal/src/check_mean_flux_formula.py
 ```
 
 The audit checks the distributed scalar records. The two plot commands read
@@ -56,14 +60,22 @@ executions; it does not rerun the formal measurements.
 
 ## Report compilation
 
-From the repository root, compile in a temporary copy:
+From the repository root, compile in a temporary copy.  The source files use
+paths relative to `reports/pdf_source`, so compile from that directory:
 
 ```bash
 mkdir -p reports/pdf
-xelatex -interaction=nonstopmode -halt-on-error \
-  -output-directory=reports/pdf reports/pdf_source/SC1_line_pcg_stage_report.tex
-xelatex -interaction=nonstopmode -halt-on-error \
-  -output-directory=reports/pdf reports/pdf_source/SC2_layered_thermal_stage_report.tex
+(
+  cd reports/pdf_source
+  xelatex -interaction=nonstopmode -halt-on-error \
+    -output-directory=../pdf SC1_line_pcg_stage_report.tex
+  xelatex -interaction=nonstopmode -halt-on-error \
+    -output-directory=../pdf SC1_line_pcg_stage_report.tex
+  xelatex -interaction=nonstopmode -halt-on-error \
+    -output-directory=../pdf SC2_layered_thermal_stage_report.tex
+  xelatex -interaction=nonstopmode -halt-on-error \
+    -output-directory=../pdf SC2_layered_thermal_stage_report.tex
+)
 ```
 
 Each report is expected to be one A4 page. The source uses repository-relative
@@ -142,7 +154,7 @@ The SC2 extension runner has fixed output paths. Run it only in a temporary
 clone or copy; do not redirect it by fabricating provenance:
 
 ```bash
-SC_SC2_ROOT=$(mktemp -d /tmp/sc2_grid_extension.XXXXXX)
+SC_SC2_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/sc2_grid_extension.XXXXXX")
 cp -R . "$SC_SC2_ROOT/repository"
 cd "$SC_SC2_ROOT/repository"
 python3 sc2_layered_thermal/src/run_grid_extension.py
